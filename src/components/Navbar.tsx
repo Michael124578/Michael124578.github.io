@@ -11,10 +11,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
+  { label: 'Stack', href: '#about' },
   { label: 'Systems', href: '#projects' },
-  { label: 'Training & Education', href: '#experience' },
-  { label: 'Stack', href: '#skills' },
-  { label: 'Beyond Code', href: '#beyond' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -27,7 +27,7 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
 
-      const sections = ['projects', 'experience', 'skills', 'beyond', 'contact'];
+      const sections = ['about', 'projects', 'experience', 'skills', 'contact'];
       let current = '#hero';
       for (const id of sections) {
         const el = document.getElementById(id);
@@ -59,20 +59,15 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
           {/* Brand Monogram */}
           <a
             href="#hero"
-            className="flex items-center gap-3 group focus:outline-none"
+            className="flex items-center gap-2.5 group focus:outline-none"
             aria-label="Michael Nagi Kamal Home"
           >
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center border border-[var(--accent-border)] bg-[var(--accent-soft)] font-display font-bold text-sm tracking-tight text-[var(--accent)] group-hover:scale-105 transition-transform">
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-secondary)] font-display font-bold text-xs tracking-tight text-[var(--accent)] group-hover:border-[var(--accent-border)] transition-colors">
               {PROFILE.initials}
             </div>
-            <div className="hidden sm:flex flex-col leading-none">
-              <span className="font-display font-semibold text-sm tracking-tight text-[var(--text-primary)]">
-                Michael Nagi Kamal
-              </span>
-              <span className="font-mono-tech text-[10px] tracking-widest uppercase text-[var(--text-muted)] mt-0.5">
-                AI · DATA ANALYTICS · ROBOTICS · FULL-STACK
-              </span>
-            </div>
+            <span className="hidden sm:inline font-display font-semibold text-sm tracking-tight text-[var(--text-primary)]">
+              Michael Nagi Kamal
+            </span>
           </a>
 
           {/* Desktop Nav */}
@@ -106,24 +101,21 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:brightness-110 text-xs font-mono-tech text-[var(--accent)] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 h-8 rounded-lg bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-90 text-xs font-medium transition-opacity cursor-pointer"
               title="Open ATS Resume / Save as PDF"
             >
               <FileText className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">CV / PDF</span>
+              <span className="hidden sm:inline">Résumé</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenTerminal}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] text-xs font-mono-tech text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-              title="Open Interactive Terminal (Ctrl+K)"
+              className="w-8 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              title="Open Interactive Terminal (⌘K or `)"
+              aria-label="Open Interactive Terminal"
             >
-              <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span className="hidden sm:inline">CMD</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] rounded bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                ⌘K
-              </kbd>
+              <Terminal className="w-3.5 h-3.5" />
             </button>
 
             <button
