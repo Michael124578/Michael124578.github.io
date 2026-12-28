@@ -56,24 +56,26 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
           className={`glass-bar rounded-2xl px-4 sm:px-5 h-14 flex items-center justify-between transition-shadow duration-300 ${scrolled ? 'shadow-[var(--shadow-elevated)]' : ''
             }`}
         >
-          {/* Brand Monogram */}
-          <a
-            href="#hero"
-            className="flex items-center gap-3 group focus:outline-none"
-            aria-label="Michael Nagi Kamal Home"
-          >
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center border border-[var(--accent-border)] bg-[var(--accent-soft)] font-display font-bold text-sm tracking-tight text-[var(--accent)] group-hover:scale-105 transition-transform">
-              {PROFILE.initials}
-            </div>
-            <div className="hidden sm:flex flex-col leading-none">
-              <span className="font-display font-semibold text-sm tracking-tight text-[var(--text-primary)]">
+          {/* Brand Monogram + Un-clickable Specialty Tagline */}
+          <div className="flex items-center gap-3">
+            <a
+              href="#hero"
+              className="flex items-center gap-3 group focus:outline-none"
+              aria-label="Michael Nagi Kamal Home"
+            >
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center border border-[var(--accent-border)] bg-[var(--accent-soft)] font-display font-bold text-sm tracking-tight text-[var(--accent)] group-hover:scale-105 transition-transform">
+                {PROFILE.initials}
+              </div>
+              <span className="hidden sm:inline font-display font-semibold text-sm tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
                 Michael Nagi Kamal
               </span>
-              <span className="font-mono-tech text-[10px] tracking-widest uppercase text-[var(--text-muted)] mt-0.5">
-                AI · DATA ANALYTICS · ROBOTICS · FULL-STACK
-              </span>
-            </div>
-          </a>
+            </a>
+
+            <span className="hidden xl:inline-block h-4 w-px bg-[var(--border-subtle)] pointer-events-none select-none" />
+            <span className="hidden xl:inline-block font-mono-tech text-[10px] tracking-widest uppercase text-[var(--text-muted)] pointer-events-none select-none cursor-default">
+              AI · DATA ANALYTICS · ROBOTICS · FULL-STACK
+            </span>
+          </div>
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
@@ -126,23 +128,46 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
               </kbd>
             </button>
 
+            {/* Real Tactile Dark/Light Toggle Switch */}
             <button
               type="button"
+              role="switch"
+              aria-checked={theme === 'light'}
               onClick={onToggleTheme}
-              className="relative inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] text-[11px] font-mono-tech text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer"
               aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              title={theme === 'dark' ? 'Switch to Blueprint Light Mode' : 'Switch to Obsidian Dark Mode'}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className={`relative w-14 h-7 rounded-full p-0.5 border transition-colors duration-300 cursor-pointer flex items-center shrink-0 ${
+                theme === 'dark'
+                  ? 'bg-[#0b101b] border-white/15 shadow-inner'
+                  : 'bg-amber-100/90 border-amber-400/50 shadow-inner'
+              }`}
             >
-              <span className="hidden sm:inline">{theme === 'dark' ? 'Dark' : 'Light'}</span>
-              <span
-                className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${
+              {/* Background Track Icons */}
+              <span className="w-full flex items-center justify-between px-1.5 pointer-events-none">
+                <Moon
+                  className={`w-3 h-3 transition-opacity duration-200 ${
+                    theme === 'dark' ? 'text-[var(--cyan)] opacity-40' : 'text-slate-400 opacity-50'
+                  }`}
+                />
+                <Sun
+                  className={`w-3 h-3 transition-opacity duration-200 ${
+                    theme === 'light' ? 'text-amber-500 opacity-40' : 'text-slate-500 opacity-45'
+                  }`}
+                />
+              </span>
+
+              {/* Sliding Physical Thumb */}
+              <motion.span
+                layout
+                transition={{ type: 'spring', stiffness: 500, damping: 32 }}
+                className={`absolute top-0.5 w-6 h-6 rounded-full flex items-center justify-center shadow-md ${
                   theme === 'dark'
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'bg-amber-500/20 text-amber-600'
+                    ? 'left-0.5 bg-gradient-to-br from-slate-800 to-slate-950 border border-white/20 text-[var(--cyan)]'
+                    : 'left-[calc(100%-1.625rem)] bg-gradient-to-br from-amber-400 to-orange-500 border border-amber-200 text-white'
                 }`}
               >
-                {theme === 'dark' ? <Moon className="w-3 h-3" /> : <Sun className="w-3 h-3" />}
-              </span>
+                {theme === 'dark' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+              </motion.span>
             </button>
 
             <button

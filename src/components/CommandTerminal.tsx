@@ -157,7 +157,7 @@ export function CommandTerminal({
         push('│  MK-OS v3.0  //  michael@jetson-agx              │', 'accent');
         push('├──────────────────────────────────────────────────┤', 'accent');
         push('│  Role     : AI Engineer & Data Analyst           │');
-        push('│  Degree   : Ain Shams × UEL Dual Degree (3.18)   │');
+        push('│  Degree   : Ain Shams x UEL Dual Degree (3.18)   │');
         push('│  Badges   : Huawei HCIA-AI & HCIA-Big Data V3.5  │');
         push('│  Stack    : Python · Spark · SQL · PyTorch · ROS2│');
         push('│  Impact   : #6 Global ERC 2026 · 1.7M+ WAII Plus │');

@@ -241,7 +241,7 @@ export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: Contac
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Morgan"
+                    placeholder="Michael Nagi"
                     className="w-full px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                   />
                 </label>
@@ -255,7 +255,7 @@ export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: Contac
                     required
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
-                    placeholder="alex@company.com"
+                    placeholder={PROFILE.email}
                     className="w-full px-4 py-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                   />
                 </label>
@@ -333,7 +333,7 @@ export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: Contac
               © {new Date().getFullYear()} {PROFILE.name}
             </span>
             <span className="hidden sm:inline">·</span>
-            <span>Ain Shams University × University of East London</span>
+            <span>Ain Shams University x University of East London</span>
           </div>
 
           <button
@@ -344,7 +344,7 @@ export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: Contac
             <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>
               <em className="font-serif-editorial text-sm text-[var(--accent)] italic">psst</em>{' '}
-              — press{' '}
+              - press{' '}
               <kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[10px] text-[var(--text-primary)]">
                 `
               </kbd>{' '}

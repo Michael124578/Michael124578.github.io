@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Printer, Check, Copy, FileText } from 'lucide-react';
+import { X, Printer, Check, Copy, FileText, Download } from 'lucide-react';
 import {
   CERTIFICATES,
   EDUCATION,
@@ -47,11 +47,11 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
   const handleCopyAtsSummary = async () => {
     const text = [
-      `${PROFILE.name} — AI Engineer & Data Analyst`,
+      `${PROFILE.name} - AI Engineer & Data Analyst`,
       `${PROFILE.location} | ${PROFILE.email} | ${PROFILE.phone} | ${PROFILE.linkedin} | ${PROFILE.github}`,
       '',
       'EDUCATION',
-      `${EDUCATION[0].institution} — ${EDUCATION[0].concentration} (${EDUCATION[0].metric}, ${EDUCATION[0].period})`,
+      `${EDUCATION[0].institution} - ${EDUCATION[0].concentration} (${EDUCATION[0].metric}, ${EDUCATION[0].period})`,
       '',
       'AI & BIG DATA RESIDENCIES',
       ...INDUSTRY_TRAINING.map((t) => `- ${t.title} (${t.badge}), ${t.organization} (${t.period})`),
@@ -113,13 +113,22 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   )}
                 </button>
 
+                <a
+                  href="/Michael-Nagi-Kamal-CV.pdf"
+                  download="Michael-Nagi-Kamal-CV.pdf"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--accent)] hover:brightness-110 text-white font-mono-tech text-xs font-medium cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Download PDF CV
+                </a>
+
                 <button
                   type="button"
                   onClick={handlePrintPdf}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--accent)] hover:brightness-110 text-white font-mono-tech text-xs font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--border-strong)] font-mono-tech text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
-                  Save / Print PDF
+                  <span className="hidden sm:inline">Print View</span>
                 </button>
 
                 <button
@@ -176,7 +185,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     <div>
                       <div className="font-semibold text-sm">{edu.institution}</div>
                       <div className="text-xs text-[var(--text-secondary)]">
-                        {edu.faculty} — {edu.concentration}
+                        {edu.faculty} - {edu.concentration}
                       </div>
                     </div>
                     <div className="text-right font-mono-tech text-[11px] text-[var(--text-muted)]">
@@ -196,7 +205,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   <div key={tr.id} className="space-y-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-semibold text-sm">
-                        {tr.title} — <span className="font-normal text-[var(--text-secondary)]">{tr.organization}</span>
+                        {tr.title} - <span className="font-normal text-[var(--text-secondary)]">{tr.organization}</span>
                       </span>
                       <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
                         {tr.badge} · {tr.period}
@@ -263,7 +272,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     <ul className="space-y-0.5 text-xs text-[var(--text-secondary)]">
                       {CERTIFICATES.map((c) => (
                         <li key={c.id}>
-                          <strong className="text-[var(--text-primary)]">{c.title}</strong> — {c.issuer} ({c.period})
+                          <strong className="text-[var(--text-primary)]">{c.title}</strong> - {c.issuer} ({c.period})
                         </li>
                       ))}
                     </ul>

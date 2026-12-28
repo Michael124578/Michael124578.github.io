@@ -80,7 +80,7 @@ export const PROFILE = {
     'Data Analyst & Big Data Engineer',
     'Autonomous Robotics & Full-Stack Engineer',
   ],
-  bio: 'Senior Computer Engineering student at Ain Shams University pursuing a dual degree with the University of East London (UEL). My core spotlight is Artificial Intelligence, Machine Learning, and Data Analytics — backed by Huawei & NTI HCIA-AI and HCIA-Big Data residencies, distributed LLM & computer vision systems, qualifying 6th globally for ERC 2026 in Poland on Jetson AGX Xavier, and building an educational platform reaching 1.7 million students.',
+  bio: 'Senior Computer Engineering student at Ain Shams University pursuing a dual degree with the University of East London (UEL). My core spotlight is Artificial Intelligence, Machine Learning, and Data Analytics - backed by Huawei & NTI HCIA-AI and HCIA-Big Data residencies, distributed LLM & computer vision systems, qualifying 6th globally for ERC 2026 in Poland on Jetson AGX Xavier, and building an educational platform reaching 1.7 million students.',
   location: 'Heliopolis – Cairo, Egypt',
   coordinates: '30°06\'28.2"N 31°20\'19.8"E',
   birthDate: '26 Feb 2004',
@@ -216,6 +216,8 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     impactMetric: '1.7M+ Students',
     impactLabel: 'Officially Recognized by ASU Engineering & Rashpetco',
+    image: '/images/waii-plus.jpg',
+    repoUrl: 'https://github.com/Michael124578/e-learningSoftwareSystem',
     summary:
       'Industry-sponsored large-scale educational web platform engineered to deliver interactive safety awareness and risk prevention training to 1.7 million school students across Beheira.',
     highlights: [
@@ -378,6 +380,7 @@ export const PROJECTS: ProjectItem[] = [
     impactMetric: 'FreeRTOS + UART',
     impactLabel: 'Deterministic Dual-TM4C123 Real-Time Security Architecture',
     image: '/images/embedded-ecu.jpg',
+    repoUrl: 'https://github.com/Michael124578/embededProject',
     summary:
       'Engineered a hardware-isolated two-microcontroller security architecture separating Human-Machine Interface (HMI) from Control execution over UART, powered by deterministic FreeRTOS scheduling and custom ISRs.',
     highlights: [
@@ -456,6 +459,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'ai-robotics',
     impactMetric: 'Custom YOLO + CV',
     impactLabel: 'End-to-End Object Detection & Perspective Transform Pipeline',
+    image: '/images/license-plate.jpg',
+    repoUrl: 'https://github.com/Michael124578/Egyptian_Car_License_Plate_Detector',
     summary:
       'Built a complete end-to-end computer vision pipeline combining a custom-trained YOLO detector with geometric OpenCV pre-processing for accurate plate localization and character extraction.',
     highlights: [
@@ -534,6 +539,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'ai-robotics',
     impactMetric: 'Autonomous RL',
     impactLabel: 'Self-Play Q-Learning with Optimized State-Space Representation',
+    image: '/images/chrome-dino-rl.jpg',
+    repoUrl: 'https://github.com/Michael124578/Dino-Q-Learning-Bot',
     summary:
       'Engineered an autonomous Q-Learning reinforcement learning agent that masters the accelerating Chrome Dino runner purely through automated self-play, shaped rewards, and compact state representation.',
     highlights: [
@@ -604,6 +611,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'fullstack',
     impactMetric: 'Strict OOP',
     impactLabel: 'Low-Latency Persistence & Modular Java Architecture',
+    image: '/images/java-lms.jpg',
     summary:
       'Built a clean, modular Java desktop application automating catalog inventory, member indexing, and borrowing workflows with strict OOP design patterns and latency-optimized persistence.',
     highlights: [

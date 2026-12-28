@@ -4,6 +4,7 @@ import {
   ArrowDownRight,
   Check,
   Copy,
+  Download,
   FileText,
   Link2,
   MapPin,
@@ -286,13 +287,22 @@ export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTermina
                 )}
               </button>
 
+              <a
+                href="/Michael-Nagi-Kamal-CV.pdf"
+                download="Michael-Nagi-Kamal-CV.pdf"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-mono-tech text-xs border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:brightness-110 text-[var(--accent)] transition-all"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download CV</span>
+              </a>
+
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-mono-tech text-xs border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:brightness-110 text-[var(--accent)] transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-mono-tech text-xs border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--border-strong)] text-[var(--text-primary)] transition-colors cursor-pointer"
               >
-                <FileText className="w-3.5 h-3.5" />
-                <span>ATS Resume / PDF</span>
+                <FileText className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                <span>Preview CV</span>
               </button>
 
               <button

@@ -59,7 +59,7 @@ function buildAnswer(query: string): Omit<AssistantMessage, 'id' | 'role'> {
 
   if (q.includes('web') || q.includes('react') || q.includes('full') || q.includes('waii')) {
     return {
-      text: `Michael engineered responsive React components for WAII Plus — an industry-sponsored e-learning platform (Rashid Petroleum & Burullus Gas) reaching 1.7M+ school students across Beheira, earning official recognition from Ain Shams University Engineering.`,
+      text: `Michael engineered responsive React components for WAII Plus - an industry-sponsored e-learning platform (Rashid Petroleum & Burullus Gas) reaching 1.7M+ school students across Beheira, earning official recognition from Ain Shams University Engineering.`,
       projectIds: ['waii-plus'],
       sectionTarget: 'projects',
     };
@@ -95,7 +95,7 @@ export function PortfolioAssistant({ onSelectProject }: PortfolioAssistantProps)
     {
       id: 1,
       role: 'assistant',
-      text: `Hi! I'm Michael's interactive portfolio assistant. Ask me anything about his AI, Data Analytics, Big Data, Robotics, or Full-Stack work — or pick a prompt below.`,
+      text: `Hi! I'm Michael's interactive portfolio assistant. Ask me anything about his AI, Data Analytics, Big Data, Robotics, or Full-Stack work - or pick a prompt below.`,
     },
   ]);
   const endRef = useRef<HTMLDivElement | null>(null);
@@ -130,15 +130,15 @@ export function PortfolioAssistant({ onSelectProject }: PortfolioAssistantProps)
 
   return (
     <>
-      {/* Floating Trigger */}
+      {/* Restrained Glass Floating Trigger */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[var(--accent)] text-white font-medium text-xs sm:text-sm shadow-xl shadow-[var(--accent)]/30 hover:brightness-110 transition-all cursor-pointer"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full glass-bar border border-[var(--border-strong)] hover:border-[var(--accent-border)] text-[var(--text-primary)] font-mono-tech text-xs shadow-[var(--shadow-elevated)] transition-all cursor-pointer no-print"
         aria-label="Ask Michael's Portfolio"
       >
-        <Sparkles className="w-4 h-4" />
-        <span>Ask Michael&apos;s Portfolio</span>
+        <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
+        <span>Ask AI</span>
       </button>
 
       {/* Drawer */}
