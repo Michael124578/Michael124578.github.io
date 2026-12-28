@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -9,6 +9,8 @@ import {
   ChevronRight,
   CheckCircle2,
   MessageSquare,
+  Link2,
+  Check,
 } from 'lucide-react';
 import { PROFILE, type ProjectItem } from '../data/portfolioData';
 import { ProjectArchitectureDiagram } from './ProjectArchitectureDiagram';
@@ -28,6 +30,19 @@ export function ProjectDossierModal({
   onNavigate,
   onDiscussProject,
 }: ProjectDossierModalProps) {
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const handleCopyDeepLink = async () => {
+    if (!project) return;
+    const url = `${window.location.origin}${window.location.pathname}?project=${project.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Fallback ignored
+    }
+  };
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -70,6 +85,24 @@ export function ProjectDossierModal({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleCopyDeepLink}
+                  className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] font-mono-tech text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  title="Copy direct share link to this project"
+                >
+                  {copiedLink ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[var(--emerald)]" />
+                      <span className="text-[var(--emerald)]">Copied Link</span>
+                    </>
+                  ) : (
+                    <>
+                      <Link2 className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">Share Link</span>
+                    </>
+                  )}
+                </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('prev')}
@@ -195,13 +228,13 @@ export function ProjectDossierModal({
               {/* Action Footer */}
               <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
                 <a
-                  href={PROFILE.github}
+                  href={project.repoUrl ?? `${PROFILE.github}?tab=repositories`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--border-strong)] font-mono-tech text-xs text-[var(--text-primary)] transition-colors"
                 >
                   <GithubIcon className="w-4 h-4" />
-                  Explore GitHub (@{PROFILE.githubHandle})
+                  {project.repoUrl ? 'View Project Repository' : `Browse Repositories (@${PROFILE.githubHandle})`}
                 </a>
 
                 <button

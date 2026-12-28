@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { PROJECTS, type ProjectItem } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { Hero, type RecruiterLens } from './components/Hero';
@@ -7,10 +7,36 @@ import { ExperienceAndEducation } from './components/ExperienceAndEducation';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { BeyondEngineering } from './components/BeyondEngineering';
 import { ContactSection } from './components/ContactSection';
-import { ProjectDossierModal } from './components/ProjectDossierModal';
-import { CommandTerminal } from './components/CommandTerminal';
 import { ScrollTelemetry } from './components/ScrollTelemetry';
-import { PortfolioAssistant } from './components/PortfolioAssistant';
+
+const ProjectDossierModal = lazy(() =>
+  import('./components/ProjectDossierModal').then((m) => ({ default: m.ProjectDossierModal }))
+);
+const CommandTerminal = lazy(() =>
+  import('./components/CommandTerminal').then((m) => ({ default: m.CommandTerminal }))
+);
+const PortfolioAssistant = lazy(() =>
+  import('./components/PortfolioAssistant').then((m) => ({ default: m.PortfolioAssistant }))
+);
+const ResumeModal = lazy(() =>
+  import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal }))
+);
+
+function parseInitialLens(): RecruiterLens {
+  if (typeof window === 'undefined') return 'ai-data';
+  const param = new URLSearchParams(window.location.search).get('lens');
+  if (param === 'ai-data' || param === 'fullstack' || param === 'robotics') {
+    return param;
+  }
+  return 'ai-data';
+}
+
+function parseInitialProject(): ProjectItem | null {
+  if (typeof window === 'undefined') return null;
+  const pid = new URLSearchParams(window.location.search).get('project');
+  if (!pid) return null;
+  return PROJECTS.find((p) => p.id === pid) ?? null;
+}
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -19,9 +45,13 @@ export function App() {
     return saved === 'light' ? 'light' : 'dark';
   });
 
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(parseInitialProject);
   const [terminalOpen, setTerminalOpen] = useState(false);
-  const [lens, setLens] = useState<RecruiterLens>('ai-data');
+  const [resumeOpen, setResumeOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('resume') === '1';
+  });
+  const [lens, setLens] = useState<RecruiterLens>(parseInitialLens);
   const [forcedSkill, setForcedSkill] = useState<string | null>(null);
   const [contactPrefill, setContactPrefill] = useState<{
     topic: string;
@@ -33,6 +63,24 @@ export function App() {
     document.documentElement.setAttribute('data-theme', theme);
     window.localStorage.setItem('mk-portfolio-theme', theme);
   }, [theme]);
+
+  // Keep URL query params cleanly synced for shareable deep links (?lens= & ?project=)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (lens !== 'ai-data') params.set('lens', lens);
+    else params.delete('lens');
+
+    if (selectedProject) params.set('project', selectedProject.id);
+    else params.delete('project');
+
+    if (resumeOpen) params.set('resume', '1');
+    else params.delete('resume');
+
+    const query = params.toString();
+    const nextUrl = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
+    window.history.replaceState(null, '', nextUrl);
+  }, [lens, selectedProject, resumeOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -101,51 +149,72 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <ScrollTelemetry />
+      <div className="portfolio-main-shell">
+        <ScrollTelemetry />
 
-      <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onOpenTerminal={() => setTerminalOpen(true)}
-      />
-
-      <main>
-        <Hero
+        <Navbar
           theme={theme}
-          lens={lens}
-          onChangeLens={setLens}
-          onMeshNodeClick={handleMeshNodeClick}
+          onToggleTheme={toggleTheme}
           onOpenTerminal={() => setTerminalOpen(true)}
+          onOpenResume={() => setResumeOpen(true)}
         />
-        <ProjectsSection lens={lens} onSelectProject={setSelectedProject} />
-        <ExperienceAndEducation />
-        <SkillsMatrix
-          lens={lens}
-          forcedSkill={forcedSkill}
-          onSelectProject={setSelectedProject}
-        />
-        <BeyondEngineering />
-        <ContactSection
-          onOpenTerminal={() => setTerminalOpen(true)}
-          prefill={contactPrefill}
-        />
-      </main>
 
-      <PortfolioAssistant onSelectProject={setSelectedProject} />
+        <main>
+          <Hero
+            theme={theme}
+            lens={lens}
+            onChangeLens={setLens}
+            onMeshNodeClick={handleMeshNodeClick}
+            onOpenTerminal={() => setTerminalOpen(true)}
+            onOpenResume={() => setResumeOpen(true)}
+          />
+          <ProjectsSection lens={lens} onSelectProject={setSelectedProject} />
+          <ExperienceAndEducation />
+          <SkillsMatrix
+            lens={lens}
+            forcedSkill={forcedSkill}
+            onSelectProject={setSelectedProject}
+          />
+          <BeyondEngineering />
+          <ContactSection
+            onOpenTerminal={() => setTerminalOpen(true)}
+            onOpenResume={() => setResumeOpen(true)}
+            prefill={contactPrefill}
+          />
+        </main>
 
-      <ProjectDossierModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onNavigate={handleNavigateProject}
-        onDiscussProject={handleDiscussProject}
-      />
+        <Suspense fallback={null}>
+          <PortfolioAssistant onSelectProject={setSelectedProject} />
+        </Suspense>
+      </div>
 
-      <CommandTerminal
-        isOpen={terminalOpen}
-        onClose={() => setTerminalOpen(false)}
-        onToggleTheme={toggleTheme}
-        onSelectProject={setSelectedProject}
-      />
+      <Suspense fallback={null}>
+        {selectedProject && (
+          <ProjectDossierModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onNavigate={handleNavigateProject}
+            onDiscussProject={handleDiscussProject}
+          />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {terminalOpen && (
+          <CommandTerminal
+            isOpen={terminalOpen}
+            onClose={() => setTerminalOpen(false)}
+            onToggleTheme={toggleTheme}
+            onSelectProject={setSelectedProject}
+          />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {resumeOpen && (
+          <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+        )}
+      </Suspense>
     </div>
   );
 }

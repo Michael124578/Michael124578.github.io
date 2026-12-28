@@ -199,4 +199,18 @@
     padding-bottom: 1.5rem !important;
     break-inside: avoid;
   }
+  body.printing-resume .portfolio-main-shell {
+    display: none !important;
+  }
+  body.printing-resume .resume-print-sheet {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
 }

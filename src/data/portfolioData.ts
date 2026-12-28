@@ -31,6 +31,7 @@ export interface ProjectItem {
   impactMetric: string;
   impactLabel: string;
   image?: string;
+  repoUrl?: string;
   summary: string;
   highlights: string[];
   techStack: string[];

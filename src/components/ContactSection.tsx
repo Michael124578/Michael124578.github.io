@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import {
   Check,
   Copy,
+  FileText,
   Mail,
   MapPin,
   Phone,
@@ -14,14 +15,15 @@ import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
 interface ContactSectionProps {
   onOpenTerminal: () => void;
+  onOpenResume: () => void;
   prefill?: { topic: string; message: string; nonce: number } | null;
 }
 
-export function ContactSection({ onOpenTerminal, prefill }: ContactSectionProps) {
+export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: ContactSectionProps) {
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
-  const [topic, setTopic] = useState('Engineering Role / Internship');
+  const [topic, setTopic] = useState('AI / Data Analyst Role');
   const [message, setMessage] = useState('');
   const [dispatched, setDispatched] = useState(false);
 
@@ -68,8 +70,9 @@ export function ContactSection({ onOpenTerminal, prefill }: ContactSectionProps)
                 .
               </h2>
               <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                Looking for an AI, Full-Stack, or Embedded Systems engineer who thrives across
-                complex architectures? Reach out directly or dispatch a quick brief.
+                Looking for an AI Engineer, Data Analyst, or Full-Stack &amp; Robotics builder who
+                turns raw data and complex systems into measurable impact? Reach out directly or
+                dispatch a quick brief.
               </p>
             </div>
 
@@ -189,11 +192,19 @@ export function ContactSection({ onOpenTerminal, prefill }: ContactSectionProps)
             <div className="flex flex-wrap items-center gap-3 pt-1 no-print">
               <button
                 type="button"
+                onClick={onOpenResume}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:brightness-110 font-mono-tech text-xs text-[var(--accent)] transition-all cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                Open ATS Resume / PDF
+              </button>
+              <button
+                type="button"
                 onClick={() => window.print()}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--border-strong)] font-mono-tech text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5 text-[var(--accent)]" />
-                Print / Save Portfolio PDF
+                Print Full Portfolio
               </button>
             </div>
           </div>
@@ -255,10 +266,10 @@ export function ContactSection({ onOpenTerminal, prefill }: ContactSectionProps)
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {[
+                    'AI / Data Analyst Role',
                     'Engineering Role / Internship',
                     'AI / Robotics Collaboration',
                     'Full-Stack / Embedded Project',
-                    'General Inquiry',
                   ].map((option) => (
                     <button
                       key={option}

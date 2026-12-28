@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Layers, Cpu, Globe, Bot, Sparkles } from 'lucide-react';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/portfolioData';
 import type { RecruiterLens } from './Hero';
+import { GitHubTelemetryBar } from './GitHubTelemetryBar';
 
 interface ProjectsSectionProps {
   lens: RecruiterLens;
@@ -261,6 +262,9 @@ export function ProjectsSection({ lens, onSelectProject }: ProjectsSectionProps)
             })}
           </AnimatePresence>
         </motion.div>
+
+        {/* Live GitHub Activity & Repo Telemetry */}
+        <GitHubTelemetryBar />
       </div>
     </section>
   );

@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, Sun, Moon, Menu, X } from 'lucide-react';
+import { Terminal, Sun, Moon, Menu, X, FileText } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 interface NavbarProps {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   onOpenTerminal: () => void;
+  onOpenResume: () => void;
 }
 
 const NAV_LINKS = [
@@ -17,7 +18,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar({ theme, onToggleTheme, onOpenTerminal }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHash, setActiveHash] = useState('#hero');
@@ -69,7 +70,7 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal }: NavbarProps) {
                 Michael Nagi Kamal
               </span>
               <span className="font-mono-tech text-[10px] tracking-widest uppercase text-[var(--text-muted)] mt-0.5">
-                CESS · AI · FULL-STACK · EMBEDDED
+                AI · DATA ANALYTICS · ROBOTICS · FULL-STACK
               </span>
             </div>
           </a>
@@ -102,6 +103,16 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal }: NavbarProps) {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:brightness-110 text-xs font-mono-tech text-[var(--accent)] transition-all cursor-pointer"
+              title="Open ATS Resume / Save as PDF"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">CV / PDF</span>
+            </button>
+
             <button
               type="button"
               onClick={onOpenTerminal}

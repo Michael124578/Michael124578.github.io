@@ -4,6 +4,8 @@ import {
   ArrowDownRight,
   Check,
   Copy,
+  FileText,
+  Link2,
   MapPin,
   Terminal,
   Trophy,
@@ -22,6 +24,7 @@ interface HeroProps {
   onChangeLens: (lens: RecruiterLens) => void;
   onMeshNodeClick: (label: string) => void;
   onOpenTerminal: () => void;
+  onOpenResume: () => void;
 }
 
 const LENS_OPTIONS: { id: RecruiterLens; label: string; summary: string }[] = [
@@ -45,10 +48,22 @@ const LENS_OPTIONS: { id: RecruiterLens; label: string; summary: string }[] = [
   },
 ];
 
-export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTerminal }: HeroProps) {
+export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTerminal, onOpenResume }: HeroProps) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedLensLink, setCopiedLensLink] = useState(false);
   const [cairoTime, setCairoTime] = useState('');
+
+  const handleCopyLensUrl = async () => {
+    const url = `${window.location.origin}${window.location.pathname}?lens=${lens}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedLensLink(true);
+      setTimeout(() => setCopiedLensLink(false), 2000);
+    } catch {
+      // Ignore
+    }
+  };
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -198,7 +213,7 @@ export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTermina
                 <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--accent)]">
                   Recruiter Lens
                 </span>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {LENS_OPTIONS.map((opt) => (
                     <button
                       key={opt.id}
@@ -213,6 +228,24 @@ export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTermina
                       {opt.label}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={handleCopyLensUrl}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] font-mono-tech text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                    title="Copy direct shareable URL for this Recruiter Lens"
+                  >
+                    {copiedLensLink ? (
+                      <>
+                        <Check className="w-3 h-3 text-[var(--emerald)]" />
+                        <span className="text-[var(--emerald)]">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Link2 className="w-3 h-3" />
+                        <span>Share</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
@@ -251,6 +284,15 @@ export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTermina
                     <span>{PROFILE.email}</span>
                   </>
                 )}
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-mono-tech text-xs border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:brightness-110 text-[var(--accent)] transition-all cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>ATS Resume / PDF</span>
               </button>
 
               <button
