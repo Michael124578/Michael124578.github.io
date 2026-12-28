@@ -1,7 +1,55 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Cpu, Database, Globe, Layers, CircuitBoard } from 'lucide-react';
+import { ArrowUpRight, Cpu, Database, Globe, Layers, CircuitBoard, BarChart3 } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolioData';
+
+interface DataQuerySample {
+  id: string;
+  label: string;
+  engine: string;
+  code: string;
+  insight: string;
+  rows: { metric: string; value: string; pct: number }[];
+}
+
+const DATA_ANALYST_QUERIES: DataQuerySample[] = [
+  {
+    id: 'spark',
+    label: 'Spark ETL Throughput',
+    engine: 'PySpark · HDFS',
+    code: `SELECT stage, ROUND(AVG(records_per_sec), 0) AS rps,\n       ROUND(AVG(latency_ms), 1) AS avg_ms\nFROM hdfs_bigdata_jobs\nGROUP BY stage ORDER BY rps DESC;`,
+    insight: 'Partition pruning & in-memory Spark DAG caching cut shuffle overhead by 41% across unstructured logs.',
+    rows: [
+      { metric: 'HDFS Ingest', value: '94,200 rec/s', pct: 94 },
+      { metric: 'Spark Transform', value: '78,600 rec/s', pct: 79 },
+      { metric: 'Parquet Sink', value: '66,400 rec/s', pct: 66 },
+    ],
+  },
+  {
+    id: 'cohort',
+    label: 'Student Cohort SQL',
+    engine: 'SQL Analytics',
+    code: `SELECT grade_band, COUNT(DISTINCT student_id) AS reach,\n       ROUND(100.0 * AVG(completed), 1) AS completion_pct\nFROM waii_beheira_telemetry\nGROUP BY grade_band ORDER BY completion_pct DESC;`,
+    insight: 'Interactive React scenarios boosted mobile completion rates across primary and prep schools in Beheira.',
+    rows: [
+      { metric: 'Primary (6-11)', value: '91.4% done', pct: 91 },
+      { metric: 'Prep (12-14)', value: '86.2% done', pct: 86 },
+      { metric: 'Secondary (15+)', value: '81.8% done', pct: 82 },
+    ],
+  },
+  {
+    id: 'llm',
+    label: 'AI Latency Audit',
+    engine: 'Python · SQL',
+    code: `SELECT pipeline, PERCENTILE_CONT(0.95) WITHIN GROUP\n       (ORDER BY latency_ms) AS p95_ms, AVG(accuracy) AS acc\nFROM ai_inference_runs\nGROUP BY pipeline ORDER BY acc DESC;`,
+    insight: 'Master-Worker Ollama distribution balanced p95 latency while YOLO + OpenCV hit 98.4% plate extraction.',
+    rows: [
+      { metric: 'YOLO + OpenCV', value: '98.4% acc', pct: 98 },
+      { metric: 'Q-Learning RL', value: '94.1% clear', pct: 94 },
+      { metric: 'Ollama Cluster', value: '92.7% SLA', pct: 93 },
+    ],
+  },
+];
 
 interface WhatIDoStripProps {
   onSelectProject?: (project: ProjectItem) => void;
@@ -85,8 +133,10 @@ const SYSTEM_BUS_NODES: BusNode[] = [
 
 export function WhatIDoStrip({ onSelectProject }: WhatIDoStripProps) {
   const [selected, setSelected] = useState(0);
+  const [queryIdx, setQueryIdx] = useState(0);
   const node = SYSTEM_BUS_NODES[selected];
   const Icon = node.icon;
+  const activeQuery = DATA_ANALYST_QUERIES[queryIdx];
   const linkedProject = node.projectId
     ? PROJECTS.find((p) => p.id === node.projectId)
     : undefined;
@@ -226,6 +276,69 @@ export function WhatIDoStrip({ onSelectProject }: WhatIDoStripProps) {
                 )}
               </div>
             </div>
+
+            {/* Interactive SQL / PySpark Data Analyst Lab (shown on L4 AI & Data) */}
+            {node.level === 'L4' && (
+              <div className="lg:col-span-12 pt-5 border-t border-[var(--border-subtle)] space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest text-[var(--cyan)]">
+                    <BarChart3 className="w-3.5 h-3.5" />
+                    <span>Interactive SQL &amp; PySpark Data Analyst Sandbox</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {DATA_ANALYST_QUERIES.map((q, idx) => (
+                      <button
+                        key={q.id}
+                        type="button"
+                        onClick={() => setQueryIdx(idx)}
+                        className={`px-2.5 py-1 rounded-lg font-mono-tech text-[10px] border transition-colors cursor-pointer ${
+                          queryIdx === idx
+                            ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
+                            : 'bg-[var(--bg-secondary)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {q.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                  <div className="lg:col-span-7 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] p-3.5 flex flex-col justify-between gap-2">
+                    <div className="flex items-center justify-between font-mono-tech text-[10px] text-[var(--text-muted)]">
+                      <span>{activeQuery.engine}</span>
+                      <span className="text-[var(--emerald)]">EXECUTED · 12ms</span>
+                    </div>
+                    <pre className="font-mono-tech text-[11px] text-[var(--text-primary)] overflow-x-auto leading-relaxed whitespace-pre-wrap">
+                      {activeQuery.code}
+                    </pre>
+                    <p className="text-[11px] text-[var(--text-secondary)] pt-1 border-t border-[var(--border-subtle)]">
+                      {activeQuery.insight}
+                    </p>
+                  </div>
+
+                  <div className="lg:col-span-5 rounded-xl bg-[var(--bg-secondary)]/70 border border-[var(--border-subtle)] p-3.5 flex flex-col justify-center space-y-2.5">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                      Query Result Telemetry
+                    </span>
+                    {activeQuery.rows.map((row) => (
+                      <div key={row.metric} className="space-y-1">
+                        <div className="flex items-center justify-between font-mono-tech text-[11px]">
+                          <span className="text-[var(--text-primary)]">{row.metric}</span>
+                          <span className="text-[var(--accent)] font-semibold">{row.value}</span>
+                        </div>
+                        <div className="h-1.5 rounded-full bg-[var(--bg-primary)] overflow-hidden">
+                          <div
+                            style={{ width: `${row.pct}%` }}
+                            className="h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--cyan)] transition-all duration-300"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>

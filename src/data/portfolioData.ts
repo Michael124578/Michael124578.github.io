@@ -539,7 +539,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'ai-robotics',
     impactMetric: 'Autonomous RL',
     impactLabel: 'Self-Play Q-Learning with Optimized State-Space Representation',
-    image: '/images/chrome-dino-rl.jpg',
+    image: '/images/chrome-dino-rl.jpg?v=2',
     repoUrl: 'https://github.com/Michael124578/Dino-Q-Learning-Bot',
     summary:
       'Engineered an autonomous Q-Learning reinforcement learning agent that masters the accelerating Chrome Dino runner purely through automated self-play, shaped rewards, and compact state representation.',
@@ -611,7 +611,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'fullstack',
     impactMetric: 'Strict OOP',
     impactLabel: 'Low-Latency Persistence & Modular Java Architecture',
-    image: '/images/java-lms.jpg',
+    image: '/images/java-lms.jpg?v=2',
     summary:
       'Built a clean, modular Java desktop application automating catalog inventory, member indexing, and borrowing workflows with strict OOP design patterns and latency-optimized persistence.',
     highlights: [

@@ -3,6 +3,7 @@ import {
   ArrowUp,
   Check,
   Copy,
+  ExternalLink,
   FileText,
   Mail,
   MapPin,
@@ -27,6 +28,31 @@ export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: Contac
   const [topic, setTopic] = useState('AI / Data Analyst Role');
   const [message, setMessage] = useState('');
   const [dispatched, setDispatched] = useState(false);
+  const [copiedBrief, setCopiedBrief] = useState(false);
+
+  const buildEmailParts = () => {
+    const subjectText = `[Portfolio] ${topic} - from ${name || 'Visitor'}`;
+    const bodyText = `Hi Michael,\n\n${message || 'I would love to connect regarding an opportunity.'}\n\nBest,\n${name || 'Visitor'}${senderEmail ? `\nReply to: ${senderEmail}` : ''}`;
+    return { subjectText, bodyText };
+  };
+
+  const handleCopyBrief = async () => {
+    const { subjectText, bodyText } = buildEmailParts();
+    const full = `To: ${PROFILE.email}\nSubject: ${subjectText}\n\n${bodyText}`;
+    try {
+      await navigator.clipboard.writeText(full);
+      setCopiedBrief(true);
+      setTimeout(() => setCopiedBrief(false), 2400);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
+  const handleOpenGmailWeb = () => {
+    const { subjectText, bodyText } = buildEmailParts();
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+  };
 
   useEffect(() => {
     if (!prefill) return;
@@ -301,10 +327,36 @@ export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: Contac
                 />
               </label>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                <p className="font-mono-tech text-[11px] text-[var(--text-muted)]">
-                  Opens your mail client pre-addressed to Michael.
-                </p>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyBrief}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--border-strong)] font-mono-tech text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    {copiedBrief ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-[var(--emerald)]" />
+                        <span className="text-[var(--emerald)]">Copied Message</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy Message</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleOpenGmailWeb}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] font-mono-tech text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-[var(--cyan)]" />
+                    <span>Open in Gmail</span>
+                  </button>
+                </div>
+
                 <button
                   type="submit"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm text-white bg-[var(--accent)] hover:brightness-110 transition-all shadow-lg shadow-[var(--accent)]/25 cursor-pointer"

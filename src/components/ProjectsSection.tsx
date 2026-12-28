@@ -1,6 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Layers, Cpu, Globe, Bot, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Layers, Cpu, Globe, Bot } from 'lucide-react';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/portfolioData';
 import type { RecruiterLens } from './Hero';
 import { GitHubTelemetryBar } from './GitHubTelemetryBar';
@@ -142,67 +142,29 @@ export function ProjectsSection({ lens, onSelectProject }: ProjectsSectionProps)
                   className={`${colSpanClass} group surface-card spotlight-card rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer hover:-translate-y-1 hover:shadow-[var(--shadow-elevated)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
                 >
                   <div className="relative z-10">
-                    {/* Visual Header: Custom Image or Bespoke Telemetry Graphic */}
+                    {/* Visual Header: Custom 3D Cover Artwork with Clean Non-Overlapping Badges */}
                     {project.image ? (
-                      <div className="relative h-52 sm:h-56 overflow-hidden border-b border-[var(--border-subtle)]">
+                      <div className="relative h-52 sm:h-56 overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
                         <img
                           src={project.image}
                           alt={project.title}
                           loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-card)] via-black/20 to-transparent" />
-                        <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono-tech text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/15 text-white/90 whitespace-nowrap">
+                        <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-card)] via-black/15 to-black/35" />
+                        <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2">
+                          <span className="font-mono-tech text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md border border-white/15 text-white/90 truncate">
                             {project.code}
                           </span>
-                          <span className="font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--accent)] text-white shadow-md whitespace-nowrap">
+                        </div>
+                        <div className="absolute bottom-3 left-4">
+                          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--accent)] text-white shadow-md whitespace-nowrap">
                             {project.impactMetric}
                           </span>
                         </div>
                       </div>
-                    ) : project.id === 'waii-plus' ? (
-                      /* Flagship Bespoke Visual Panel for WAII Plus 1.7M Students */
-                      <div className="relative h-52 sm:h-56 overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-5 sm:p-6 flex flex-col justify-between">
-                        <div
-                          className="pointer-events-none absolute inset-0 opacity-25"
-                          style={{
-                            background:
-                              'radial-gradient(circle at 85% 20%, var(--cyan), transparent 58%), radial-gradient(circle at 15% 85%, var(--accent), transparent 55%)',
-                          }}
-                        />
-                        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono-tech text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-md bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-secondary)] whitespace-nowrap">
-                            {project.code}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[var(--cyan-soft)] border border-[var(--cyan)]/35 text-[var(--cyan)] whitespace-nowrap">
-                            <Sparkles className="w-3 h-3 shrink-0" />
-                            Official Recognition
-                          </span>
-                        </div>
-
-                        <div className="relative z-10 flex items-end justify-between gap-4">
-                          <div>
-                            <div className="font-display font-bold text-4xl sm:text-5xl tracking-tight text-[var(--text-primary)]">
-                              1.7M<span className="text-[var(--cyan)]">+</span>
-                            </div>
-                            <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-secondary)] mt-1">
-                              School Students Impacted · Beheira
-                            </p>
-                          </div>
-                          <div className="hidden sm:flex items-end gap-1.5 h-16">
-                            {[34, 52, 68, 84, 100].map((h, i) => (
-                              <div
-                                key={i}
-                                style={{ height: `${h}%` }}
-                                className="w-3 rounded-t-sm bg-gradient-to-t from-[var(--accent)] to-[var(--cyan)] opacity-85"
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      </div>
                     ) : (
-                      /* Clean Telemetry Top Strip for secondary cards */
+                      /* Clean Telemetry Top Strip fallback */
                       <div className="px-6 pt-6 flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono-tech text-[10px] tracking-widest uppercase text-[var(--text-muted)] whitespace-nowrap">
                           {project.code}

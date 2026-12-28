@@ -49,10 +49,20 @@ const LENS_OPTIONS: { id: RecruiterLens; label: string; summary: string }[] = [
   },
 ];
 
+const MESH_NODE_HINTS: Record<string, string> = {
+  ROS2: 'Click -> Open ROAR Autonomous Rover Dossier',
+  'JETSON AGX': 'Click -> Open ROAR Rover (Jetson AGX Xavier)',
+  'OLLAMA LLM': 'Click -> Open Distributed AI Inference Cluster',
+  'YOLO CV': 'Click -> Open License Plate Recognition Pipeline',
+  'SPARK / DATA': 'Click -> Inspect Huawei & NTI Big Data Residency',
+  'PYTORCH AI': 'Click -> Cross-Reference PyTorch in Skills Matrix',
+};
+
 export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTerminal, onOpenResume }: HeroProps) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedLensLink, setCopiedLensLink] = useState(false);
+  const [hoveredMeshNode, setHoveredMeshNode] = useState<string | null>(null);
   const [cairoTime, setCairoTime] = useState('');
 
   const handleCopyLensUrl = async () => {
@@ -361,7 +371,32 @@ export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTermina
                 </span>
               </div>
 
-              <HeroTelemetryCanvas theme={theme} onNodeClick={onMeshNodeClick} />
+              <HeroTelemetryCanvas
+                theme={theme}
+                onNodeClick={onMeshNodeClick}
+                onNodeHover={setHoveredMeshNode}
+              />
+
+              {/* Hover Action Tooltip for Clickable 3D Mesh Nodes */}
+              <AnimatePresence>
+                {hoveredMeshNode && MESH_NODE_HINTS[hoveredMeshNode] && (
+                  <motion.div
+                    key={hoveredMeshNode}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 4 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute bottom-[74px] left-4 right-4 z-20 pointer-events-none flex justify-center"
+                  >
+                    <span className="px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[var(--accent-border)] font-mono-tech text-[10px] text-white shadow-lg truncate max-w-full">
+                      <span className="text-[var(--accent)] font-semibold mr-1.5">
+                        [{hoveredMeshNode}]
+                      </span>
+                      {MESH_NODE_HINTS[hoveredMeshNode]}
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               {/* Floating Proof Pills inside HUD */}
               <div className="absolute bottom-4 left-4 right-4 grid grid-cols-3 gap-2 z-10 pointer-events-none">

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 interface HeroTelemetryCanvasProps {
   theme: 'dark' | 'light';
   onNodeClick?: (label: string) => void;
+  onNodeHover?: (label: string | null) => void;
 }
 
 interface Node3D {
@@ -13,10 +14,12 @@ interface Node3D {
   label?: string;
 }
 
-export function HeroTelemetryCanvas({ theme, onNodeClick }: HeroTelemetryCanvasProps) {
+export function HeroTelemetryCanvas({ theme, onNodeClick, onNodeHover }: HeroTelemetryCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const onNodeClickRef = useRef(onNodeClick);
+  const onNodeHoverRef = useRef(onNodeHover);
   onNodeClickRef.current = onNodeClick;
+  onNodeHoverRef.current = onNodeHover;
 
   const projectedLabelsRef = useRef<{ label: string; px: number; py: number; z: number }[]>([]);
   const interactionRef = useRef({
@@ -47,8 +50,20 @@ export function HeroTelemetryCanvas({ theme, onNodeClick }: HeroTelemetryCanvasP
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let animationFrameId = 0;
+    let isInView = true;
     let width = 0;
     let height = 0;
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isInView = entry.isIntersecting;
+            },
+            { threshold: 0.05 }
+          )
+        : null;
+    observer?.observe(canvas);
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -144,9 +159,21 @@ export function HeroTelemetryCanvas({ theme, onNodeClick }: HeroTelemetryCanvasP
         state.dragRotX = Math.max(-1.1, Math.min(1.1, state.dragRotX + state.velX));
       } else {
         const hit = findHitNode(e.clientX, e.clientY);
-        state.hoveredLabel = hit;
+        if (state.hoveredLabel !== hit) {
+          state.hoveredLabel = hit;
+          onNodeHoverRef.current?.(hit);
+        }
         canvas.style.cursor = hit ? 'pointer' : 'grab';
       }
+    };
+
+    const onPointerLeave = () => {
+      const state = interactionRef.current;
+      if (state.hoveredLabel !== null) {
+        state.hoveredLabel = null;
+        onNodeHoverRef.current?.(null);
+      }
+      canvas.style.cursor = 'grab';
     };
 
     const onPointerUp = (e: PointerEvent) => {
@@ -172,9 +199,15 @@ export function HeroTelemetryCanvas({ theme, onNodeClick }: HeroTelemetryCanvasP
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('pointerup', onPointerUp);
     canvas.addEventListener('pointercancel', onPointerUp);
+    canvas.addEventListener('pointerleave', onPointerLeave);
 
     let t = 0;
     const render = () => {
+      if (!isInView) {
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+
       const state = interactionRef.current;
       if (!prefersReducedMotion) {
         t += 0.0055;
@@ -359,11 +392,13 @@ export function HeroTelemetryCanvas({ theme, onNodeClick }: HeroTelemetryCanvasP
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      observer?.disconnect();
       window.removeEventListener('resize', resize);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointercancel', onPointerUp);
+      canvas.removeEventListener('pointerleave', onPointerLeave);
     };
   }, [theme]);
 
