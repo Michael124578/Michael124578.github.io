@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { PROJECTS, type ProjectItem } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
+import { Hero, type RecruiterLens } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ExperienceAndEducation } from './components/ExperienceAndEducation';
 import { SkillsMatrix } from './components/SkillsMatrix';
@@ -10,6 +10,7 @@ import { ContactSection } from './components/ContactSection';
 import { ProjectDossierModal } from './components/ProjectDossierModal';
 import { CommandTerminal } from './components/CommandTerminal';
 import { ScrollTelemetry } from './components/ScrollTelemetry';
+import { PortfolioAssistant } from './components/PortfolioAssistant';
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -20,6 +21,8 @@ export function App() {
 
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [lens, setLens] = useState<RecruiterLens>('ai-data');
+  const [forcedSkill, setForcedSkill] = useState<string | null>(null);
   const [contactPrefill, setContactPrefill] = useState<{
     topic: string;
     message: string;
@@ -71,6 +74,31 @@ export function App() {
     }, 150);
   };
 
+  const handleMeshNodeClick = (label: string) => {
+    const projectMap: Record<string, string> = {
+      ROS2: 'asu-roar-rover',
+      'JETSON AGX': 'asu-roar-rover',
+      'OLLAMA LLM': 'distributed-ai-inference',
+      'YOLO CV': 'license-plate-recognition',
+    };
+    const pid = projectMap[label];
+    if (pid) {
+      const proj = PROJECTS.find((p) => p.id === pid);
+      if (proj) {
+        setSelectedProject(proj);
+        return;
+      }
+    }
+    if (label === 'SPARK / DATA') {
+      document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (label === 'PYTORCH AI') {
+      setForcedSkill('PyTorch');
+      document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <ScrollTelemetry />
@@ -82,16 +110,28 @@ export function App() {
       />
 
       <main>
-        <Hero theme={theme} onOpenTerminal={() => setTerminalOpen(true)} />
-        <ProjectsSection onSelectProject={setSelectedProject} />
+        <Hero
+          theme={theme}
+          lens={lens}
+          onChangeLens={setLens}
+          onMeshNodeClick={handleMeshNodeClick}
+          onOpenTerminal={() => setTerminalOpen(true)}
+        />
+        <ProjectsSection lens={lens} onSelectProject={setSelectedProject} />
         <ExperienceAndEducation />
-        <SkillsMatrix onSelectProject={setSelectedProject} />
+        <SkillsMatrix
+          lens={lens}
+          forcedSkill={forcedSkill}
+          onSelectProject={setSelectedProject}
+        />
         <BeyondEngineering />
         <ContactSection
           onOpenTerminal={() => setTerminalOpen(true)}
           prefill={contactPrefill}
         />
       </main>
+
+      <PortfolioAssistant onSelectProject={setSelectedProject} />
 
       <ProjectDossierModal
         project={selectedProject}

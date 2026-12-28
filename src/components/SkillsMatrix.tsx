@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Languages, Sparkles, X } from 'lucide-react';
 import {
@@ -8,13 +8,28 @@ import {
   SPOKEN_LANGUAGES,
   type ProjectItem,
 } from '../data/portfolioData';
+import type { RecruiterLens } from './Hero';
 
 interface SkillsMatrixProps {
+  lens: RecruiterLens;
+  forcedSkill?: string | null;
   onSelectProject: (project: ProjectItem) => void;
 }
 
-export function SkillsMatrix({ onSelectProject }: SkillsMatrixProps) {
+export function SkillsMatrix({ lens, forcedSkill, onSelectProject }: SkillsMatrixProps) {
   const [selectedSkill, setSelectedSkill] = useState<string>('Python');
+
+  useEffect(() => {
+    if (forcedSkill) {
+      setSelectedSkill(forcedSkill);
+    }
+  }, [forcedSkill]);
+
+  useEffect(() => {
+    if (lens === 'ai-data') setSelectedSkill('Python');
+    else if (lens === 'fullstack') setSelectedSkill('React');
+    else if (lens === 'robotics') setSelectedSkill('ROS2');
+  }, [lens]);
 
   const matches = useMemo(() => {
     const query = selectedSkill.toLowerCase();

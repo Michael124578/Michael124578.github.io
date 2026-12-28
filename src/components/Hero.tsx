@@ -14,12 +14,38 @@ import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { HERO_METRICS, PROFILE } from '../data/portfolioData';
 import { HeroTelemetryCanvas } from './HeroTelemetryCanvas';
 
+export type RecruiterLens = 'ai-data' | 'fullstack' | 'robotics';
+
 interface HeroProps {
   theme: 'dark' | 'light';
+  lens: RecruiterLens;
+  onChangeLens: (lens: RecruiterLens) => void;
+  onMeshNodeClick: (label: string) => void;
   onOpenTerminal: () => void;
 }
 
-export function Hero({ theme, onOpenTerminal }: HeroProps) {
+const LENS_OPTIONS: { id: RecruiterLens; label: string; summary: string }[] = [
+  {
+    id: 'ai-data',
+    label: 'AI & Data Analyst',
+    summary:
+      'Spotlight: Huawei & NTI HCIA-AI & HCIA-Big Data residencies (Spark, Hadoop, PyTorch, SQL), Distributed LLM clusters, YOLO Computer Vision, and Q-Learning RL.',
+  },
+  {
+    id: 'fullstack',
+    label: 'Full-Stack Web',
+    summary:
+      'Spotlight: WAII Plus e-learning platform reaching 1.7M+ students in React & Node.js, plus modular OOP Java & SQL software architecture.',
+  },
+  {
+    id: 'robotics',
+    label: 'Robotics & Embedded',
+    summary:
+      'Spotlight: #6 globally ranked ERC 2026 Mars-analog rover (ROS2, Docker, Jetson AGX Xavier) and deterministic Dual-ECU TM4C123 FreeRTOS security firmware.',
+  },
+];
+
+export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTerminal }: HeroProps) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [cairoTime, setCairoTime] = useState('');
@@ -161,6 +187,39 @@ export function Hero({ theme, onOpenTerminal }: HeroProps) {
               {PROFILE.bio}
             </motion.p>
 
+            {/* Dynamic Recruiter Lens Toggle */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.2 }}
+              className="rounded-2xl border border-[var(--accent-border)] bg-[var(--bg-card)]/90 p-3.5 space-y-2.5 max-w-2xl"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--accent)]">
+                  Recruiter Lens
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {LENS_OPTIONS.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => onChangeLens(opt.id)}
+                      className={`px-2.5 py-1 rounded-lg font-mono-tech text-[11px] transition-all cursor-pointer ${
+                        lens === opt.id
+                          ? 'bg-[var(--accent)] text-white shadow-sm'
+                          : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                {LENS_OPTIONS.find((o) => o.id === lens)?.summary}
+              </p>
+            </motion.div>
+
             {/* Primary Actions */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -246,11 +305,11 @@ export function Hero({ theme, onOpenTerminal }: HeroProps) {
                   SYS.TELEMETRY // LIVE MESH
                 </span>
                 <span className="font-mono-tech text-[10px] text-[var(--accent)]">
-                  DRAG / HOVER
+                  DRAG · CLICK NODES
                 </span>
               </div>
 
-              <HeroTelemetryCanvas theme={theme} />
+              <HeroTelemetryCanvas theme={theme} onNodeClick={onMeshNodeClick} />
 
               {/* Floating Proof Pills inside HUD */}
               <div className="absolute bottom-4 left-4 right-4 grid grid-cols-3 gap-2 z-10 pointer-events-none">

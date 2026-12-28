@@ -1,9 +1,11 @@
-import { useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Layers, Cpu, Globe, Bot, Sparkles } from 'lucide-react';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/portfolioData';
+import type { RecruiterLens } from './Hero';
 
 interface ProjectsSectionProps {
+  lens: RecruiterLens;
   onSelectProject: (project: ProjectItem) => void;
 }
 
@@ -14,8 +16,14 @@ const FILTER_TABS: { id: 'all' | ProjectCategory; label: string; shortLabel: str
   { id: 'embedded', label: 'Embedded & RTOS', shortLabel: 'Embedded', icon: Cpu },
 ];
 
-export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
+export function ProjectsSection({ lens, onSelectProject }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<'all' | ProjectCategory>('all');
+
+  useEffect(() => {
+    if (lens === 'fullstack') setActiveFilter('fullstack');
+    else if (lens === 'robotics') setActiveFilter('embedded');
+    else setActiveFilter('all');
+  }, [lens]);
 
   const filtered =
     activeFilter === 'all'

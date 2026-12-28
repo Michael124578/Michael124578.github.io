@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 
 interface HeroTelemetryCanvasProps {
   theme: 'dark' | 'light';
+  onNodeClick?: (label: string) => void;
 }
 
 interface Node3D {
@@ -12,8 +13,12 @@ interface Node3D {
   label?: string;
 }
 
-export function HeroTelemetryCanvas({ theme }: HeroTelemetryCanvasProps) {
+export function HeroTelemetryCanvas({ theme, onNodeClick }: HeroTelemetryCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const onNodeClickRef = useRef(onNodeClick);
+  onNodeClickRef.current = onNodeClick;
+
+  const projectedLabelsRef = useRef<{ label: string; px: number; py: number; z: number }[]>([]);
   const interactionRef = useRef({
     hoverX: 0,
     hoverY: 0,
@@ -26,6 +31,9 @@ export function HeroTelemetryCanvas({ theme }: HeroTelemetryCanvasProps) {
     isDragging: false,
     lastX: 0,
     lastY: 0,
+    downX: 0,
+    downY: 0,
+    hoveredLabel: null as string | null,
   });
 
   useEffect(() => {
@@ -89,11 +97,31 @@ export function HeroTelemetryCanvas({ theme }: HeroTelemetryCanvasProps) {
       { orbitR: 170, speed: 0.28, phase: 4.1, tilt: 0.85, color: 'emerald' },
     ];
 
+    const findHitNode = (clientX: number, clientY: number) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      let best: { label: string; dist: number } | null = null;
+      for (const node of projectedLabelsRef.current) {
+        if (node.z <= -30) continue;
+        // Hit box covers the dot and its right-hand text label
+        const dx = mx - (node.px + 24);
+        const dy = my - node.py;
+        const dist = Math.hypot(dx * 0.65, dy);
+        if (dist < 26 && (!best || dist < best.dist)) {
+          best = { label: node.label, dist };
+        }
+      }
+      return best?.label ?? null;
+    };
+
     const onPointerDown = (e: PointerEvent) => {
       const state = interactionRef.current;
       state.isDragging = true;
       state.lastX = e.clientX;
       state.lastY = e.clientY;
+      state.downX = e.clientX;
+      state.downY = e.clientY;
       canvas.setPointerCapture(e.pointerId);
     };
 
@@ -114,17 +142,28 @@ export function HeroTelemetryCanvas({ theme }: HeroTelemetryCanvasProps) {
         state.velX = -dy * 0.009;
         state.dragRotY += state.velY;
         state.dragRotX = Math.max(-1.1, Math.min(1.1, state.dragRotX + state.velX));
+      } else {
+        const hit = findHitNode(e.clientX, e.clientY);
+        state.hoveredLabel = hit;
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
       }
     };
 
     const onPointerUp = (e: PointerEvent) => {
       const state = interactionRef.current;
       if (state.isDragging) {
+        const moved = Math.hypot(e.clientX - state.downX, e.clientY - state.downY);
         state.isDragging = false;
         try {
           canvas.releasePointerCapture(e.pointerId);
         } catch {
           // Ignore if capture already released
+        }
+        if (moved < 6) {
+          const hit = findHitNode(e.clientX, e.clientY);
+          if (hit && onNodeClickRef.current) {
+            onNodeClickRef.current(hit);
+          }
         }
       }
     };
@@ -234,19 +273,36 @@ export function HeroTelemetryCanvas({ theme }: HeroTelemetryCanvasProps) {
       }
 
       // Nodes & telemetry labels
+      const nextProjectedLabels: { label: string; px: number; py: number; z: number }[] = [];
       for (const p of projected) {
         const frontness = Math.max(0.15, (p.z + radius) / (radius * 2));
         if (p.label) {
-          ctx.fillStyle = p.ring % 2 === 0 ? accentHex : cyanHex;
-          ctx.globalAlpha = Math.min(1, frontness + 0.25);
+          nextProjectedLabels.push({ label: p.label, px: p.px, py: p.py, z: p.z });
+          const isHovered = state.hoveredLabel === p.label && p.z > -30;
+          const nodeColor = p.ring % 2 === 0 ? accentHex : cyanHex;
+          ctx.fillStyle = nodeColor;
+          ctx.globalAlpha = isHovered ? 1 : Math.min(1, frontness + 0.25);
+
+          if (isHovered) {
+            ctx.beginPath();
+            ctx.arc(p.px, p.py, 8.5 * p.scale, 0, Math.PI * 2);
+            ctx.strokeStyle = nodeColor;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
           ctx.beginPath();
-          ctx.arc(p.px, p.py, 3.6 * p.scale, 0, Math.PI * 2);
+          ctx.arc(p.px, p.py, (isHovered ? 5.2 : 3.6) * p.scale, 0, Math.PI * 2);
           ctx.fill();
 
           if (p.z > -30) {
-            ctx.font = `500 ${Math.round(10 * scaleFactor)}px "JetBrains Mono", monospace`;
-            ctx.fillStyle = isDark ? 'rgba(244, 245, 247, 0.9)' : 'rgba(15, 19, 26, 0.88)';
-            ctx.fillText(p.label, p.px + 8, p.py + 3);
+            ctx.font = `${isHovered ? '700' : '500'} ${Math.round((isHovered ? 11 : 10) * scaleFactor)}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = isHovered
+              ? nodeColor
+              : isDark
+                ? 'rgba(244, 245, 247, 0.9)'
+                : 'rgba(15, 19, 26, 0.88)';
+            ctx.fillText(isHovered ? `${p.label} ↗` : p.label, p.px + 8, p.py + 3);
           }
           ctx.globalAlpha = 1;
         } else {
@@ -256,6 +312,7 @@ export function HeroTelemetryCanvas({ theme }: HeroTelemetryCanvasProps) {
           ctx.fill();
         }
       }
+      projectedLabelsRef.current = nextProjectedLabels;
 
       // Orbiting telemetry satellites
       for (const sat of satellites) {

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PROFILE, type ProjectItem } from '../data/portfolioData';
 import { ProjectArchitectureDiagram } from './ProjectArchitectureDiagram';
+import { ProjectLiveDemo } from './ProjectLiveDemo';
 import { GithubIcon } from './BrandIcons';
 
 interface ProjectDossierModalProps {
@@ -152,6 +153,9 @@ export function ProjectDossierModal({
                 nodes={project.architecture.nodes}
                 edges={project.architecture.edges}
               />
+
+              {/* Interactive Project Demo */}
+              <ProjectLiveDemo projectId={project.id} />
 
               {/* Engineering Highlights */}
               <div className="space-y-3">
