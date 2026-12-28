@@ -79,26 +79,22 @@ function DrawnK() {
 }
 
 export function IntroSplash() {
-  const [visible, setVisible] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    try {
-      if (window.sessionStorage.getItem('mk-splash-seen') === '1') return false;
-    } catch {
-      // Ignore storage errors
-    }
-    return true;
-  });
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     if (!visible) return;
-    try {
-      window.sessionStorage.setItem('mk-splash-seen', '1');
-    } catch {
-      // Ignore storage errors
-    }
-    const timer = setTimeout(() => setVisible(false), 1850);
-    return () => clearTimeout(timer);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const timer = setTimeout(() => setVisible(false), prefersReduced ? 650 : 1850);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [visible]);
 
   return (

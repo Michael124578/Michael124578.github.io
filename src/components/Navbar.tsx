@@ -73,7 +73,7 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
 
             <span className="hidden xl:inline-block h-4 w-px bg-[var(--border-subtle)] pointer-events-none select-none" />
             <span className="hidden xl:inline-block font-mono-tech text-[10px] tracking-widest uppercase text-[var(--text-muted)] pointer-events-none select-none cursor-default">
-              AI · DATA ANALYTICS · ROBOTICS · FULL-STACK
+              AI · DATA ANALYTICS · FULL-STACK
             </span>
           </div>
 
@@ -86,8 +86,8 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
                   key={item.href}
                   href={item.href}
                   className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${isActive
-                      ? 'text-[var(--text-primary)]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? 'text-[var(--text-primary)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                 >
                   {isActive && (
@@ -112,7 +112,7 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
               title="Open ATS Resume / Save as PDF"
             >
               <FileText className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">CV / PDF</span>
+              <span className="hidden sm:inline">CV</span>
             </button>
 
             <button
@@ -123,9 +123,6 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
             >
               <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span className="hidden sm:inline">CMD</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] rounded bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                ⌘K
-              </kbd>
             </button>
 
             {/* Real Tactile Dark/Light Toggle Switch */}
@@ -136,23 +133,20 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
               onClick={onToggleTheme}
               aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className={`relative w-14 h-7 rounded-full p-0.5 border transition-colors duration-300 cursor-pointer flex items-center shrink-0 ${
-                theme === 'dark'
-                  ? 'bg-[#0b101b] border-white/15 shadow-inner'
-                  : 'bg-amber-100/90 border-amber-400/50 shadow-inner'
-              }`}
+              className={`relative w-14 h-7 rounded-full p-0.5 border transition-colors duration-300 cursor-pointer flex items-center shrink-0 ${theme === 'dark'
+                ? 'bg-[#0b101b] border-white/15 shadow-inner'
+                : 'bg-amber-100/90 border-amber-400/50 shadow-inner'
+                }`}
             >
               {/* Background Track Icons */}
               <span className="w-full flex items-center justify-between px-1.5 pointer-events-none">
                 <Moon
-                  className={`w-3 h-3 transition-opacity duration-200 ${
-                    theme === 'dark' ? 'text-[var(--cyan)] opacity-40' : 'text-slate-400 opacity-50'
-                  }`}
+                  className={`w-3 h-3 transition-opacity duration-200 ${theme === 'dark' ? 'text-[var(--cyan)] opacity-40' : 'text-slate-400 opacity-50'
+                    }`}
                 />
                 <Sun
-                  className={`w-3 h-3 transition-opacity duration-200 ${
-                    theme === 'light' ? 'text-amber-500 opacity-40' : 'text-slate-500 opacity-45'
-                  }`}
+                  className={`w-3 h-3 transition-opacity duration-200 ${theme === 'light' ? 'text-amber-500 opacity-40' : 'text-slate-500 opacity-45'
+                    }`}
                 />
               </span>
 
@@ -160,11 +154,10 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
               <motion.span
                 layout
                 transition={{ type: 'spring', stiffness: 500, damping: 32 }}
-                className={`absolute top-0.5 w-6 h-6 rounded-full flex items-center justify-center shadow-md ${
-                  theme === 'dark'
-                    ? 'left-0.5 bg-gradient-to-br from-slate-800 to-slate-950 border border-white/20 text-[var(--cyan)]'
-                    : 'left-[calc(100%-1.625rem)] bg-gradient-to-br from-amber-400 to-orange-500 border border-amber-200 text-white'
-                }`}
+                className={`absolute top-0.5 w-6 h-6 rounded-full flex items-center justify-center shadow-md ${theme === 'dark'
+                  ? 'left-0.5 bg-gradient-to-br from-slate-800 to-slate-950 border border-white/20 text-[var(--cyan)]'
+                  : 'left-[calc(100%-1.625rem)] bg-gradient-to-br from-amber-400 to-orange-500 border border-amber-200 text-white'
+                  }`}
               >
                 {theme === 'dark' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
               </motion.span>
