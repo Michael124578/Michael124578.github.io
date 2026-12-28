@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, Briefcase, GraduationCap, BookOpen, CheckCircle2, ChevronDown } from 'lucide-react';
+import { Award, Briefcase, GraduationCap, BookOpen, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { CERTIFICATES, EDUCATION, INDUSTRY_TRAINING } from '../data/portfolioData';
 
 export function ExperienceAndEducation() {
   const [courseTab, setCourseTab] = useState(0);
-  const [certsExpanded, setCertsExpanded] = useState(false);
   const dualDegree = EDUCATION[0];
   const jesuitSchool = EDUCATION[1];
 
@@ -34,13 +33,18 @@ export function ExperienceAndEducation() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: Industry Training (5 cols) */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-[var(--bg-card)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent)]">
-                <Briefcase className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-2.5 mb-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)]">
+                  <Briefcase className="w-4 h-4" />
+                </div>
+                <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
+                  AI &amp; Big Data Residencies
+                </h3>
               </div>
-              <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
-                AI &amp; Big Data Residencies
-              </h3>
+              <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)]">
+                Spotlight
+              </span>
             </div>
 
             <div className="space-y-4">
@@ -51,7 +55,7 @@ export function ExperienceAndEducation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="surface-card rounded-2xl p-6 space-y-4 relative overflow-hidden"
+                  className="surface-card rounded-2xl p-6 space-y-4 relative overflow-hidden border-[var(--accent-border)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
@@ -201,60 +205,58 @@ export function ExperienceAndEducation() {
           </div>
         </div>
 
-        {/* Collapsible Verified Certificates Ledger (Clean & Uncluttered) */}
-        <div className="pt-4 border-t border-[var(--border-subtle)]">
-          <button
-            type="button"
-            onClick={() => setCertsExpanded((v) => !v)}
-            className="w-full flex items-center justify-between gap-4 py-3 text-left group cursor-pointer"
-            aria-expanded={certsExpanded}
-          >
-            <div className="flex items-center gap-3">
-              <Award className="w-4 h-4 text-[var(--accent)] shrink-0" />
-              <span className="font-display font-bold text-lg text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
-                Verified Certifications &amp; Honors
-              </span>
-              <span className="font-mono-tech text-xs text-[var(--text-muted)]">
-                ({CERTIFICATES.length})
-              </span>
+        {/* Verified Certificates Vault */}
+        <div className="space-y-5 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-[var(--emerald-soft)] border border-[var(--emerald)]/30 flex items-center justify-center text-[var(--emerald)]">
+                <Award className="w-4 h-4" />
+              </div>
+              <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
+                Verified Certifications & Honors
+              </h3>
             </div>
-            <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-muted)]">
-              <span className="hidden sm:inline">
-                Huawei HCIA-AI · HCIA-Big Data · Wharton · ERC
-              </span>
-              <ChevronDown
-                className={`w-4 h-4 transition-transform duration-200 ${
-                  certsExpanded ? 'rotate-180 text-[var(--accent)]' : ''
-                }`}
-              />
-            </div>
-          </button>
+            <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+              {CERTIFICATES.length} Credentials · Huawei · Wharton · European Space Foundation
+            </span>
+          </div>
 
-          {certsExpanded && (
-            <div className="mt-4 divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)]">
-              {CERTIFICATES.map((cert) => (
-                <div
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CERTIFICATES.map((cert, idx) => {
+              const isAiData = cert.domain === 'AI & Big Data';
+              return (
+                <motion.div
                   key={cert.id}
-                  className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: idx * 0.05 }}
+                  className={`surface-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent-border)] ${
+                    isAiData ? 'border-[var(--accent-border)] ring-1 ring-[var(--accent)]/15' : ''
+                  }`}
                 >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="font-display font-semibold text-sm text-[var(--text-primary)]">
-                      {cert.title}
-                    </span>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--accent)]">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--accent)]">
                       {cert.domain}
                     </span>
+                    <ShieldCheck className="w-4 h-4 text-[var(--emerald)] shrink-0" />
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
-                    <span>{cert.issuer}</span>
-                    <span className="font-mono-tech text-[10px] text-[var(--text-muted)] shrink-0">
-                      {cert.period}
-                    </span>
-                  </div>
+                  <h4 className="font-display font-bold text-base text-[var(--text-primary)] leading-snug">
+                    {cert.title}
+                  </h4>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {cert.issuer}
+                  </p>
                 </div>
-              ))}
-            </div>
-          )}
+
+                <div className="pt-3 border-t border-[var(--border-subtle)] font-mono-tech text-[10px] text-[var(--text-muted)]">
+                  {cert.period}
+                </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

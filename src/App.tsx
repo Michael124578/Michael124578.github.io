@@ -187,7 +187,7 @@ export function App() {
             onOpenResume={() => setResumeOpen(true)}
           />
           <TechMarquee />
-          <WhatIDoStrip onSelectProject={setSelectedProject} />
+          <WhatIDoStrip />
           <ProjectsSection lens={lens} onSelectProject={setSelectedProject} />
           <ExperienceAndEducation />
           <SkillsMatrix

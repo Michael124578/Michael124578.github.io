@@ -130,15 +130,15 @@ export function PortfolioAssistant({ onSelectProject }: PortfolioAssistantProps)
 
   return (
     <>
-      {/* Restrained Glass Floating Trigger */}
+      {/* Floating Trigger */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full glass-bar border border-[var(--border-strong)] hover:border-[var(--accent-border)] text-[var(--text-primary)] font-mono-tech text-xs shadow-[var(--shadow-elevated)] transition-all cursor-pointer no-print"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[var(--accent)] text-white font-medium text-xs sm:text-sm shadow-xl shadow-[var(--accent)]/30 hover:brightness-110 transition-all cursor-pointer"
         aria-label="Ask Michael's Portfolio"
       >
-        <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
-        <span>Ask AI</span>
+        <Sparkles className="w-4 h-4" />
+        <span>Ask Michael&apos;s Portfolio</span>
       </button>
 
       {/* Drawer */}

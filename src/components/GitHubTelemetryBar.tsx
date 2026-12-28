@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, GitBranch, Star, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, GitBranch, Star, Activity } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { GithubIcon } from './BrandIcons';
 
@@ -27,7 +27,6 @@ const FALLBACK_STATS: GitHubStats = {
 
 export function GitHubTelemetryBar() {
   const [stats, setStats] = useState<GitHubStats>(FALLBACK_STATS);
-  const [showRepos, setShowRepos] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -74,49 +73,42 @@ export function GitHubTelemetryBar() {
   }, []);
 
   return (
-    <div className="mt-10 border-y border-[var(--border-subtle)] py-4 space-y-4">
+    <div className="mt-8 surface-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <GithubIcon className="w-4 h-4 text-[var(--text-primary)] shrink-0" />
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
-            <span className="font-display font-semibold text-[var(--text-primary)]">
-              GitHub @{PROFILE.githubHandle}
-            </span>
-            <span className="text-[var(--border-strong)]">·</span>
-            <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+          <div className="w-9 h-9 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-primary)]">
+            <GithubIcon className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-display font-bold text-sm text-[var(--text-primary)]">
+                Live GitHub Telemetry
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] px-2 py-0.5 rounded-full bg-[var(--emerald-soft)] text-[var(--emerald)]">
+                <Activity className="w-2.5 h-2.5" />
+                {stats.live ? 'API SYNCED' : `@${PROFILE.githubHandle}`}
+              </span>
+            </div>
+            <p className="font-mono-tech text-[11px] text-[var(--text-muted)]">
               {stats.live
-                ? `${stats.publicRepos} public repos · ${stats.followers} followers`
-                : 'Open-source AI, Data & Robotics repositories'}
-            </span>
+                ? `${stats.publicRepos} Public Repositories · ${stats.followers} Followers · Open Source & Academic Engineering`
+                : `Explore repositories, AI pipelines, and ROS2/Embedded codebases on GitHub`}
+            </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          {stats.repos.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setShowRepos((v) => !v)}
-              className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
-            >
-              <span>{showRepos ? 'Hide' : 'Recent repos'}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${showRepos ? 'rotate-180' : ''}`}
-              />
-            </button>
-          )}
-          <a
-            href={`${PROFILE.github}?tab=repositories`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[var(--accent)] hover:underline"
-          >
-            All Repositories
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
+        <a
+          href={`${PROFILE.github}?tab=repositories`}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] font-mono-tech text-xs text-[var(--text-primary)] transition-colors"
+        >
+          View All Repos
+          <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+        </a>
       </div>
 
-      {showRepos && stats.repos.length > 0 && (
+      {stats.repos.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
           {stats.repos.map((repo) => (
             <a
@@ -124,7 +116,7 @@ export function GitHubTelemetryBar() {
               href={repo.html_url}
               target="_blank"
               rel="noreferrer"
-              className="p-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors group flex flex-col justify-between gap-2"
+              className="p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] transition-colors group flex flex-col justify-between gap-2"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] truncate">
