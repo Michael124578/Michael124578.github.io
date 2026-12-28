@@ -24,6 +24,44 @@ interface ProjectDossierModalProps {
   onDiscussProject: (project: ProjectItem) => void;
 }
 
+const HOW_ITS_BUILT: Record<string, { step: string; title: string; detail: string }[]> = {
+  'asu-roar-rover': [
+    { step: '01', title: 'Containerized ROS2 Stack', detail: 'Dockerized Linux dev & onboard runtimes ensuring reproducible builds across subteams.' },
+    { step: '02', title: 'Jetson AGX Autonomy', detail: 'Real-time LiDAR + stereo perception fusion, SLAM localization, and obstacle avoidance.' },
+    { step: '03', title: 'Hardware ECU Integration', detail: 'Closed-loop drive velocity and robotic arm control qualified #6 globally for ERC 2026.' },
+  ],
+  'waii-plus': [
+    { step: '01', title: 'Accessible React UI', detail: 'Mobile-first interactive React components optimized for low-bandwidth Beheira schools.' },
+    { step: '02', title: 'Safety Scenario Engine', detail: 'Gamified risk-prevention lessons engaging 1.7M+ students across desktop and mobile.' },
+    { step: '03', title: 'Enterprise Rollout', detail: 'Built with Rashid Petroleum & Burullus Gas; officially recognized by ASU Engineering.' },
+  ],
+  'distributed-ai-inference': [
+    { step: '01', title: 'Master Python Scheduler', detail: 'Queues concurrent prompt payloads and balances load dynamically across worker nodes.' },
+    { step: '02', title: 'Dockerized Ollama Pool', detail: 'Isolated horizontal LLM containers enabling reproducible multi-node local inference.' },
+    { step: '03', title: 'Fault-Aware Dispatch', detail: 'Decoupled Master-Worker topology built for scalable, low-latency AI workloads.' },
+  ],
+  'dual-ecu-door-locker': [
+    { step: '01', title: 'Dual-MCU Isolation', detail: 'Physical split between exterior HMI TM4C123 and interior secure Control ECU.' },
+    { step: '02', title: 'Framed UART Protocol', detail: 'Reliable serial credential handshake separating keypad input from physical lock control.' },
+    { step: '03', title: 'FreeRTOS & Custom ISRs', detail: 'Deterministic real-time task scheduling and hardware interrupts for tamper lockouts.' },
+  ],
+  'license-plate-recognition': [
+    { step: '01', title: 'Custom YOLO Detector', detail: 'Fine-tuned object detection model localizing plates accurately under oblique angles.' },
+    { step: '02', title: 'OpenCV Deskew Pipeline', detail: 'Adaptive thresholding, contour filtering, and 4-point homography perspective warp.' },
+    { step: '03', title: 'Clean Plate Extraction', detail: 'Normalized fronto-parallel character regions ready for high-precision OCR decoding.' },
+  ],
+  'chrome-dino-rl': [
+    { step: '01', title: 'Compact State Encoder', detail: 'Discretizes obstacle distance, height, and accelerating speed into a low-variance state.' },
+    { step: '02', title: 'Self-Play Q-Learning', detail: 'Automated Bellman updates with tuned ε-greedy exploration and reward shaping.' },
+    { step: '03', title: 'Policy Convergence', detail: 'Achieves stable high-speed obstacle clearance across ground and aerial hazards.' },
+  ],
+  'library-management-java': [
+    { step: '01', title: 'Strict OOP Core', detail: 'Clean modular Java architecture applying Factory, Strategy, and DAO design patterns.' },
+    { step: '02', title: 'Fast Catalog Indexing', detail: 'Optimized in-memory index structures accelerating member and inventory lookups.' },
+    { step: '03', title: 'Low-Latency Persistence', detail: 'Streamlined SQL persistence layer minimizing database transaction overhead.' },
+  ],
+};
+
 export function ProjectDossierModal({
   project,
   onClose,
@@ -178,6 +216,30 @@ export function ProjectDossierModal({
               <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">
                 {project.summary}
               </p>
+
+              {/* HOW IT'S BUILT: 3-Column Editorial Architectural Breakdown */}
+              {HOW_ITS_BUILT[project.id] && (
+                <div className="space-y-2.5">
+                  <h4 className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--accent)]">
+                    How It&apos;s Built
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--border-subtle)] rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)] bg-[var(--bg-secondary)]/55">
+                    {HOW_ITS_BUILT[project.id].map((pillar) => (
+                      <div key={pillar.step} className="p-4 space-y-1.5">
+                        <span className="font-mono-tech text-[11px] font-semibold text-[var(--accent)]">
+                          {pillar.step}
+                        </span>
+                        <h5 className="font-display font-bold text-sm text-[var(--text-primary)]">
+                          {pillar.title}
+                        </h5>
+                        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                          {pillar.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Live SVG System Architecture */}
               <ProjectArchitectureDiagram

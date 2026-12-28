@@ -113,7 +113,7 @@ export const HERO_METRICS = [
     accent: 'emerald' as const,
   },
   {
-    value: '2× HCIA',
+    value: '2x HCIA',
     label: 'AI & Big Data',
     detail: 'Huawei & NTI Residencies · Spark, Hadoop, PyTorch & TensorFlow',
     accent: 'neutral' as const,
@@ -268,7 +268,7 @@ export const PROJECTS: ProjectItem[] = [
         {
           id: 'impact',
           label: 'Beheira Rollout',
-          sublabel: 'Rashpetco × ASU',
+          sublabel: 'Rashpetco x ASU',
           detail: 'Officially recognized by Ain Shams Engineering and Rashid Petroleum Company for community impact.',
           x: 682,
           y: 132,
@@ -691,7 +691,7 @@ export const INDUSTRY_TRAINING: TrainingItem[] = [
 
 export const EDUCATION = [
   {
-    institution: 'Ain Shams University × University of East London (UEL)',
+    institution: 'Ain Shams University x University of East London (UEL)',
     faculty: 'Faculty of Engineering - Dual Degree Program',
     concentration: 'Computer Engineering and Software Systems (CESS)',
     location: 'Cairo, Egypt',

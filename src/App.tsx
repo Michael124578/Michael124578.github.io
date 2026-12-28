@@ -8,6 +8,9 @@ import { SkillsMatrix } from './components/SkillsMatrix';
 import { BeyondEngineering } from './components/BeyondEngineering';
 import { ContactSection } from './components/ContactSection';
 import { ScrollTelemetry } from './components/ScrollTelemetry';
+import { IntroSplash } from './components/IntroSplash';
+import { TechMarquee } from './components/TechMarquee';
+import { WhatIDoStrip } from './components/WhatIDoStrip';
 
 const ProjectDossierModal = lazy(() =>
   import('./components/ProjectDossierModal').then((m) => ({ default: m.ProjectDossierModal }))
@@ -87,6 +90,19 @@ export function App() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setTerminalOpen((prev) => !prev);
+        return;
+      }
+      if (e.key === '`' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const target = e.target as HTMLElement | null;
+        const isEditable =
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.isContentEditable);
+        if (!isEditable) {
+          e.preventDefault();
+          setTerminalOpen((prev) => !prev);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -149,6 +165,8 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <IntroSplash />
+
       <div className="portfolio-main-shell">
         <ScrollTelemetry />
 
@@ -168,6 +186,8 @@ export function App() {
             onOpenTerminal={() => setTerminalOpen(true)}
             onOpenResume={() => setResumeOpen(true)}
           />
+          <TechMarquee />
+          <WhatIDoStrip />
           <ProjectsSection lens={lens} onSelectProject={setSelectedProject} />
           <ExperienceAndEducation />
           <SkillsMatrix
@@ -206,6 +226,7 @@ export function App() {
             onClose={() => setTerminalOpen(false)}
             onToggleTheme={toggleTheme}
             onSelectProject={setSelectedProject}
+            onOpenResume={() => setResumeOpen(true)}
           />
         )}
       </Suspense>

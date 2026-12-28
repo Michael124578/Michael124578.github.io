@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
+  ArrowUp,
   Check,
   Copy,
   FileText,
@@ -276,8 +277,8 @@ export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: Contac
                       type="button"
                       onClick={() => setTopic(option)}
                       className={`px-3 py-1.5 rounded-lg font-mono-tech text-[11px] border transition-colors cursor-pointer ${topic === option
-                          ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
-                          : 'bg-[var(--bg-secondary)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
+                        : 'bg-[var(--bg-secondary)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                         }`}
                     >
                       {option}
@@ -340,9 +341,24 @@ export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: Contac
             onClick={onOpenTerminal}
             className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer no-print"
           >
-            <Terminal className="w-3.5 h-3.5" />
-            <span className="sm:hidden">Open Interactive CLI</span>
-            <span className="hidden sm:inline">Press ⌘K for Interactive CLI</span>
+            <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <span>
+              <em className="font-serif-editorial text-sm text-[var(--accent)] italic">psst</em>{' '}
+              — press{' '}
+              <kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[10px] text-[var(--text-primary)]">
+                `
+              </kbd>{' '}
+              or <span className="hidden sm:inline">⌘K</span> for terminal
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer no-print"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="w-3.5 h-3.5 text-[var(--accent)]" />
           </button>
         </footer>
       </div>

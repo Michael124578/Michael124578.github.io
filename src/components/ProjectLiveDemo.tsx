@@ -81,11 +81,10 @@ function RoverDemo() {
             key={m}
             type="button"
             onClick={() => setMode(m)}
-            className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs border transition-colors cursor-pointer ${
-              mode === m
+            className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs border transition-colors cursor-pointer ${mode === m
                 ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
                 : 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
+              }`}
           >
             {m === 'waypoint' ? 'Waypoint Nav' : m === 'hazard' ? 'Inject Hazard' : 'Arm Sample'}
           </button>
@@ -137,13 +136,12 @@ function WaiiDemo() {
               key={opt}
               type="button"
               onClick={() => setChoice(idx)}
-              className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs border transition-all cursor-pointer flex items-center justify-between gap-2 ${
-                isSelected
+              className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs border transition-all cursor-pointer flex items-center justify-between gap-2 ${isSelected
                   ? isCorrect
                     ? 'bg-[var(--emerald-soft)] border-[var(--emerald)] text-[var(--text-primary)]'
                     : 'bg-red-500/15 border-red-500/50 text-[var(--text-primary)]'
                   : 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
-              }`}
+                }`}
             >
               <span>{opt}</span>
               {isSelected && (isCorrect ? <CheckCircle2 className="w-4 h-4 text-[var(--emerald)] shrink-0" /> : <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />)}
@@ -155,7 +153,7 @@ function WaiiDemo() {
         <p className="font-mono-tech text-[11px] text-[var(--text-secondary)]">
           {choice === 1
             ? '✓ Correct! Interactive scenario logged — part of the accessible React curriculum reaching 1.7M+ Beheira students.'
-            : '× Try again: Never use water on electrical hazards. Select option 2 to see the verified safety protocol.'}
+            : 'x Try again: Never use water on electrical hazards. Select option 2 to see the verified safety protocol.'}
         </p>
       )}
     </div>
@@ -197,11 +195,10 @@ function DistributedLlmDemo() {
           return (
             <div
               key={w}
-              className={`p-3 rounded-xl border transition-all ${
-                busy
+              className={`p-3 rounded-xl border transition-all ${busy
                   ? 'bg-[var(--accent-soft)] border-[var(--accent)]'
                   : 'bg-[var(--bg-card)] border-[var(--border-subtle)]'
-              }`}
+                }`}
             >
               <div className="flex items-center justify-between font-mono-tech text-[10px]">
                 <span className="text-[var(--text-primary)] font-semibold">Worker #{w}</span>
@@ -306,11 +303,10 @@ function PlateRecognitionDemo() {
             key={s.name}
             type="button"
             onClick={() => setStage(idx)}
-            className={`px-2.5 py-1.5 rounded-lg font-mono-tech text-[11px] border cursor-pointer transition-colors ${
-              stage === idx
+            className={`px-2.5 py-1.5 rounded-lg font-mono-tech text-[11px] border cursor-pointer transition-colors ${stage === idx
                 ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
                 : 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
-            }`}
+              }`}
           >
             {s.name}
           </button>
@@ -350,11 +346,10 @@ function DinoRlDemo() {
               key={ep}
               type="button"
               onClick={() => setEpisodes(ep)}
-              className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs border cursor-pointer ${
-                episodes === ep
+              className={`px-3 py-1.5 rounded-lg font-mono-tech text-xs border cursor-pointer ${episodes === ep
                   ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
                   : 'bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--text-secondary)]'
-              }`}
+                }`}
             >
               Ep {ep}
             </button>
@@ -417,11 +412,10 @@ function JavaLmsDemo() {
             <button
               type="button"
               onClick={() => toggle(b.id)}
-              className={`px-2.5 py-1 rounded-md font-mono-tech text-[10px] cursor-pointer shrink-0 ${
-                b.available
+              className={`px-2.5 py-1 rounded-md font-mono-tech text-[10px] cursor-pointer shrink-0 ${b.available
                   ? 'bg-[var(--emerald-soft)] text-[var(--emerald)]'
                   : 'bg-[var(--bg-secondary)] text-[var(--text-muted)]'
-              }`}
+                }`}
             >
               {b.available ? 'Borrow' : 'Return'}
             </button>

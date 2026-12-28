@@ -13,6 +13,7 @@ interface CommandTerminalProps {
   onClose: () => void;
   onToggleTheme: () => void;
   onSelectProject: (project: ProjectItem) => void;
+  onOpenResume: () => void;
 }
 
 interface LogLine {
@@ -21,9 +22,10 @@ interface LogLine {
   text: string;
 }
 
-const QUICK_COMMANDS = ['whoami', 'projects', 'rover', 'skills', 'certs', 'copy email', 'theme'];
+const QUICK_COMMANDS = ['neofetch', 'whoami', 'projects', 'rover', 'skills', 'open resume', 'theme'];
 const ALL_COMMANDS = [
   'help',
+  'neofetch',
   'whoami',
   'projects',
   'rover',
@@ -33,6 +35,9 @@ const ALL_COMMANDS = [
   'chess',
   'contact',
   'copy email',
+  'open github',
+  'open linkedin',
+  'open resume',
   'goto projects',
   'goto experience',
   'goto skills',
@@ -48,6 +53,7 @@ export function CommandTerminal({
   onClose,
   onToggleTheme,
   onSelectProject,
+  onOpenResume,
 }: CommandTerminalProps) {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -118,15 +124,49 @@ export function CommandTerminal({
       }
     }
 
+    if (cmd.startsWith('open ')) {
+      const target = cmd.replace('open ', '').trim();
+      if (target === 'github') {
+        window.open(PROFILE.github, '_blank', 'noopener,noreferrer');
+        push(`Opening GitHub (${PROFILE.github})...`, 'accent');
+      } else if (target === 'linkedin') {
+        window.open(PROFILE.linkedin, '_blank', 'noopener,noreferrer');
+        push(`Opening LinkedIn (${PROFILE.linkedin})...`, 'accent');
+      } else if (target === 'resume' || target === 'cv') {
+        push('Launching ATS Resume / PDF Viewer...', 'accent');
+        setTimeout(() => {
+          onClose();
+          onOpenResume();
+        }, 250);
+      } else {
+        push(`Unknown target "${target}". Try: open github | open linkedin | open resume`);
+      }
+      setLogs(nextLogs);
+      setInput('');
+      return;
+    }
+
     switch (cmd) {
       case 'help':
         push(
-          'Commands: whoami | projects | rover | waii | skills | certs | chess | contact | copy email | goto <section> | theme | clear | exit'
+          'Commands: neofetch | whoami | projects | rover | waii | skills | certs | open <github|linkedin|resume> | goto <section> | copy email | theme | clear | exit'
         );
         break;
+      case 'neofetch':
+        push('┌──────────────────────────────────────────────────┐', 'accent');
+        push('│  MK-OS v3.0  //  michael@jetson-agx              │', 'accent');
+        push('├──────────────────────────────────────────────────┤', 'accent');
+        push('│  Role     : AI Engineer & Data Analyst           │');
+        push('│  Degree   : Ain Shams × UEL Dual Degree (3.18)   │');
+        push('│  Badges   : Huawei HCIA-AI & HCIA-Big Data V3.5  │');
+        push('│  Stack    : Python · Spark · SQL · PyTorch · ROS2│');
+        push('│  Impact   : #6 Global ERC 2026 · 1.7M+ WAII Plus │');
+        push('│  Location : Heliopolis, Cairo · Trilingual       │');
+        push('└──────────────────────────────────────────────────┘', 'accent');
+        break;
       case 'whoami':
-        push(`${PROFILE.name} - Senior Computer Engineering Student (ASU × UEL Dual Degree, GPA 3.18/4.00)`);
-        push('Domains: Artificial Intelligence · Full-Stack Web (MERN) · Embedded Systems & RTOS');
+        push(`${PROFILE.name} - AI Engineer & Data Analyst (ASU x UEL Dual Degree, GPA 3.18/4.00)`);
+        push('Spotlights: Artificial Intelligence · Data Analytics & Big Data · Autonomous Robotics · Full-Stack Web');
         push(`Base: ${PROFILE.location} (${PROFILE.coordinates})`);
         break;
       case 'projects':

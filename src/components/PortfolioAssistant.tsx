@@ -35,7 +35,7 @@ function buildAnswer(query: string): Omit<AssistantMessage, 'id' | 'role'> {
 
   if (q.includes('data') || q.includes('spark') || q.includes('hadoop') || q.includes('sql') || q.includes('analyst')) {
     return {
-      text: `Michael brings verified Big Data & Analytics depth: he completed the Huawei & NTI Big Data Engineering Residency (HCIA-Big Data V3.5) building scalable Apache Spark, Hadoop, and HDFS pipelines, paired with SQL, Python, Excel, and coursework in Big-Data Analysis & Probability/Statistics at Ain Shams × UEL.`,
+      text: `Michael brings verified Big Data & Analytics depth: he completed the Huawei & NTI Big Data Engineering Residency (HCIA-Big Data V3.5) building scalable Apache Spark, Hadoop, and HDFS pipelines, paired with SQL, Python, Excel, and coursework in Big-Data Analysis & Probability/Statistics at Ain Shams x UEL.`,
       projectIds: ['distributed-ai-inference', 'library-management-java'],
       sectionTarget: 'experience',
     };
@@ -82,7 +82,7 @@ function buildAnswer(query: string): Omit<AssistantMessage, 'id' | 'role'> {
 
   const residencies = INDUSTRY_TRAINING.map((t) => `${t.title} (${t.badge})`).join(' & ');
   return {
-    text: `Michael Nagi Kamal is an AI Engineer & Data Analyst (Ain Shams × UEL, GPA 3.18) with ${residencies}, #6 global ERC 2026 rover qualification, and 1.7M+ student reach on WAII Plus. Ask me about his AI projects, Big Data/SQL stack, Robotics, or Education!`,
+    text: `Michael Nagi Kamal is an AI Engineer & Data Analyst (Ain Shams x UEL, GPA 3.18) with ${residencies}, #6 global ERC 2026 rover qualification, and 1.7M+ student reach on WAII Plus. Ask me about his AI projects, Big Data/SQL stack, Robotics, or Education!`,
     projectIds: ['asu-roar-rover', 'distributed-ai-inference'],
     sectionTarget: 'skills',
   };
@@ -184,11 +184,10 @@ export function PortfolioAssistant({ onSelectProject }: PortfolioAssistantProps)
                   className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
-                      m.role === 'user'
+                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${m.role === 'user'
                         ? 'bg-[var(--accent)] text-white'
                         : 'bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)]'
-                    }`}
+                      }`}
                   >
                     {m.text}
                   </div>

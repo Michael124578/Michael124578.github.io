@@ -39,7 +39,7 @@ export function ScrollTelemetry() {
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Scroll back to top"
             title="Back to top"
-            className="fixed bottom-5 right-5 z-40 w-10 h-10 rounded-xl glass-bar border border-[var(--border-strong)] hover:border-[var(--accent-border)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent)] shadow-[var(--shadow-elevated)] transition-colors cursor-pointer no-print"
+            className="fixed bottom-5 left-5 z-40 w-10 h-10 rounded-full glass-bar border border-[var(--border-strong)] hover:border-[var(--accent-border)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent)] shadow-[var(--shadow-elevated)] transition-colors cursor-pointer no-print"
           >
             <ArrowUp className="w-4 h-4" />
           </motion.button>
