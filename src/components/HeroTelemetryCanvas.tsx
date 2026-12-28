@@ -63,9 +63,9 @@ export function HeroTelemetryCanvas({ theme }: HeroTelemetryCanvasProps) {
     const labels: Record<string, string> = {
       '1-2': 'ROS2',
       '2-5': 'JETSON AGX',
-      '3-8': 'OLLAMA',
-      '4-1': 'FREERTOS',
-      '2-9': 'REACT 1.7M',
+      '3-8': 'OLLAMA LLM',
+      '4-1': 'SPARK / DATA',
+      '2-9': 'PYTORCH AI',
       '4-6': 'YOLO CV',
     };
 
@@ -110,8 +110,8 @@ export function HeroTelemetryCanvas({ theme }: HeroTelemetryCanvasProps) {
         const dy = e.clientY - state.lastY;
         state.lastX = e.clientX;
         state.lastY = e.clientY;
-        state.velY = dx * 0.009;
-        state.velX = dy * 0.009;
+        state.velY = -dx * 0.009;
+        state.velX = -dy * 0.009;
         state.dragRotY += state.velY;
         state.dragRotX = Math.max(-1.1, Math.min(1.1, state.dragRotX + state.velX));
       }

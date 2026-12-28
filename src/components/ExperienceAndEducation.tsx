@@ -25,8 +25,7 @@ export function ExperienceAndEducation() {
             .
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            Industry technical residencies at Huawei & NTI combined with an accredited UK-Egypt
-            dual-degree engineering curriculum.
+            Industry technical residencies at Huawei & NTI combined with an accredited UK-Egypt dual-degree engineering curriculum.
           </p>
         </div>
 
@@ -34,13 +33,18 @@ export function ExperienceAndEducation() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: Industry Training (5 cols) */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)]">
-                <Briefcase className="w-4 h-4" />
+            <div className="flex items-center justify-between gap-2.5 mb-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent)]">
+                  <Briefcase className="w-4 h-4" />
+                </div>
+                <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
+                  AI &amp; Big Data Residencies
+                </h3>
               </div>
-              <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
-                Industry Training Residencies
-              </h3>
+              <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)]">
+                Spotlight
+              </span>
             </div>
 
             <div className="space-y-4">
@@ -51,7 +55,7 @@ export function ExperienceAndEducation() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="surface-card rounded-2xl p-6 space-y-4 relative overflow-hidden"
+                  className="surface-card rounded-2xl p-6 space-y-4 relative overflow-hidden border-[var(--accent-border)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
@@ -131,8 +135,7 @@ export function ExperienceAndEducation() {
                 </div>
 
                 <div className="px-3.5 py-2 rounded-xl bg-[var(--emerald-soft)] border border-[var(--emerald)]/30 text-right">
-                  <div className="font-display font-bold text-lg text-[var(--emerald)]">
-                    3.18 <span className="text-xs font-normal opacity-80">/ 4.00</span>
+                  <div className="font-display font-bold text-lg text-[var(--emerald)]"> 3.18 <span className="text-xs font-normal opacity-80">/ 4.00</span>
                   </div>
                   <div className="font-mono-tech text-[9px] uppercase tracking-widest text-[var(--text-muted)]">
                     Cumulative GPA
@@ -154,11 +157,10 @@ export function ExperienceAndEducation() {
                         key={group.label}
                         type="button"
                         onClick={() => setCourseTab(idx)}
-                        className={`px-2.5 py-1 rounded-lg font-mono-tech text-[10px] transition-colors cursor-pointer ${
-                          courseTab === idx
+                        className={`px-2.5 py-1 rounded-lg font-mono-tech text-[10px] transition-colors cursor-pointer ${courseTab === idx
                             ? 'bg-[var(--accent)] text-white'
                             : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                        }`}
+                          }`}
                       >
                         {group.label}
                       </button>
@@ -220,15 +222,19 @@ export function ExperienceAndEducation() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {CERTIFICATES.map((cert, idx) => (
-              <motion.div
-                key={cert.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent-border)]"
-              >
+            {CERTIFICATES.map((cert, idx) => {
+              const isAiData = cert.domain === 'AI & Big Data';
+              return (
+                <motion.div
+                  key={cert.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: idx * 0.05 }}
+                  className={`surface-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent-border)] ${
+                    isAiData ? 'border-[var(--accent-border)] ring-1 ring-[var(--accent)]/15' : ''
+                  }`}
+                >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--accent)]">
@@ -247,8 +253,9 @@ export function ExperienceAndEducation() {
                 <div className="pt-3 border-t border-[var(--border-subtle)] font-mono-tech text-[10px] text-[var(--text-muted)]">
                   {cert.period}
                 </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -125,13 +125,13 @@ export function CommandTerminal({
         );
         break;
       case 'whoami':
-        push(`${PROFILE.name} — Senior Computer Engineering Student (ASU × UEL Dual Degree, GPA 3.18/4.00)`);
+        push(`${PROFILE.name} - Senior Computer Engineering Student (ASU × UEL Dual Degree, GPA 3.18/4.00)`);
         push('Domains: Artificial Intelligence · Full-Stack Web (MERN) · Embedded Systems & RTOS');
         push(`Base: ${PROFILE.location} (${PROFILE.coordinates})`);
         break;
       case 'projects':
         PROJECTS.forEach((p, idx) => {
-          push(`[0${idx + 1}] ${p.title} — ${p.impactMetric} (${p.period})`);
+          push(`[0${idx + 1}] ${p.title} - ${p.impactMetric} (${p.period})`);
         });
         push('Tip: run "rover" or "waii" to open full architecture dossiers directly.', 'accent');
         break;
@@ -163,7 +163,7 @@ export function CommandTerminal({
         push('Infra: Docker, Singularity, Linux/WSL, Xilinx, Apache Hadoop, Spark, HDFS');
         break;
       case 'certs':
-        CERTIFICATES.forEach((c) => push(`• ${c.title} — ${c.issuer} (${c.period})`));
+        CERTIFICATES.forEach((c) => push(`• ${c.title} - ${c.issuer} (${c.period})`));
         break;
       case 'chess':
         push('Competitive Chess Player since 2014 · Peak Rapid Rating: 1436 on Chess.com', 'accent');
@@ -177,7 +177,7 @@ export function CommandTerminal({
         break;
       case 'copy email':
         if (navigator.clipboard) {
-          navigator.clipboard.writeText(PROFILE.email).catch(() => {});
+          navigator.clipboard.writeText(PROFILE.email).catch(() => { });
         }
         push(`Copied ${PROFILE.email} to clipboard.`, 'accent');
         break;

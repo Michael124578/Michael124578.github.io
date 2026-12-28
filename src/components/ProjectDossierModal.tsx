@@ -111,7 +111,7 @@ export function ProjectDossierModal({
                   <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 font-mono-tech text-[11px] text-white">
                     <span className="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0" />
                     <span className="font-semibold">{project.impactMetric}</span>
-                    <span className="hidden sm:inline text-white/75">— {project.impactLabel}</span>
+                    <span className="hidden sm:inline text-white/75">- {project.impactLabel}</span>
                   </span>
                 </div>
               </div>

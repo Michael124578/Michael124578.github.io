@@ -20,7 +20,7 @@ const CHESS_PUZZLES: ChessPuzzle[] = [
     id: 1,
     name: 'Back-Rank Mate',
     prompt: 'White to move: Click e8 to deliver back-rank mate!',
-    solutionText: 'Re8# — Classic Back-Rank Checkmate!',
+    solutionText: 'Re8# - Classic Back-Rank Checkmate!',
     targetRow: 0,
     targetCol: 0,
     moverPiece: '♖',
@@ -36,7 +36,7 @@ const CHESS_PUZZLES: ChessPuzzle[] = [
     id: 2,
     name: 'Queen Kiss Mate',
     prompt: 'White to move: Click g7 for a supported Queen checkmate!',
-    solutionText: 'Qg7# — Supported Queen Kiss Checkmate!',
+    solutionText: 'Qg7# - Supported Queen Kiss Checkmate!',
     targetRow: 1,
     targetCol: 2,
     moverPiece: '♕',
@@ -51,7 +51,7 @@ const CHESS_PUZZLES: ChessPuzzle[] = [
     id: 3,
     name: 'Smothered Knight',
     prompt: 'White to move: Click f7 to unleash a smothered Knight mate!',
-    solutionText: 'Nf7# — Pure Smothered Checkmate!',
+    solutionText: 'Nf7# - Pure Smothered Checkmate!',
     targetRow: 1,
     targetCol: 1,
     moverPiece: '♘',
@@ -160,15 +160,14 @@ function MiniChessTactic() {
                   type="button"
                   onClick={() => handleSquareClick(row, col)}
                   title={`${files[col]}${ranks[row]}`}
-                  className={`relative flex items-center justify-center text-lg leading-none transition-colors cursor-pointer ${
-                    solved && isTarget
+                  className={`relative flex items-center justify-center text-lg leading-none transition-colors cursor-pointer ${solved && isTarget
                       ? 'bg-[var(--emerald)]/35'
                       : isTarget && !solved
                         ? 'bg-[var(--accent-soft)] hover:bg-[var(--accent)]/30'
                         : isLight
                           ? 'bg-[var(--bg-secondary)]'
                           : 'bg-[var(--bg-primary)]'
-                  }`}
+                    }`}
                 >
                   {col === 0 && (
                     <span className="absolute top-0.5 left-1 font-mono-tech text-[8px] text-[var(--text-muted)] opacity-70 pointer-events-none">
@@ -203,9 +202,8 @@ function MiniChessTactic() {
           <div className="flex items-start gap-1.5">
             {solved && <CheckCircle2 className="w-3.5 h-3.5 text-[var(--emerald)] shrink-0 mt-0.5" />}
             <p
-              className={`text-xs leading-snug ${
-                solved ? 'text-[var(--emerald)] font-medium' : 'text-[var(--text-secondary)]'
-              }`}
+              className={`text-xs leading-snug ${solved ? 'text-[var(--emerald)] font-medium' : 'text-[var(--text-secondary)]'
+                }`}
             >
               {feedback ?? puzzle.prompt}
             </p>

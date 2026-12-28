@@ -61,14 +61,28 @@ export function SkillsMatrix({ onSelectProject }: SkillsMatrixProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Skill Groups */}
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {SKILL_GROUPS.map((group) => (
-              <div key={group.id} className="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
-                <div>
-                  <h3 className="font-display font-bold text-base text-[var(--text-primary)]">
-                    {group.label}
-                  </h3>
-                  <p className="text-xs text-[var(--text-muted)] mt-0.5">{group.description}</p>
-                </div>
+            {SKILL_GROUPS.map((group) => {
+              const isSpotlight = group.id === 'ai-data';
+              return (
+                <div
+                  key={group.id}
+                  className={`surface-card rounded-2xl p-5 sm:p-6 space-y-4 ${
+                    isSpotlight ? 'border-[var(--accent-border)] ring-1 ring-[var(--accent)]/20' : ''
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 className="font-display font-bold text-base text-[var(--text-primary)]">
+                        {group.label}
+                      </h3>
+                      <p className="text-xs text-[var(--text-muted)] mt-0.5">{group.description}</p>
+                    </div>
+                    {isSpotlight && (
+                      <span className="shrink-0 font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)]">
+                        Spotlight
+                      </span>
+                    )}
+                  </div>
 
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((skill) => {
@@ -89,8 +103,9 @@ export function SkillsMatrix({ onSelectProject }: SkillsMatrixProps) {
                     );
                   })}
                 </div>
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
 
           {/* Right Column: Live Evidence Panel + Spoken Languages */}

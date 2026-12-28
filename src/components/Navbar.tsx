@@ -11,7 +11,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Systems', href: '#projects' },
-  { label: 'Training & Edu', href: '#experience' },
+  { label: 'Training & Education', href: '#experience' },
   { label: 'Stack', href: '#skills' },
   { label: 'Beyond Code', href: '#beyond' },
   { label: 'Contact', href: '#contact' },
@@ -47,15 +47,13 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 no-print ${
-        scrolled ? 'py-3' : 'py-5'
-      }`}
+      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 no-print ${scrolled ? 'py-3' : 'py-5'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className={`glass-bar rounded-2xl px-4 sm:px-5 h-14 flex items-center justify-between transition-shadow duration-300 ${
-            scrolled ? 'shadow-[var(--shadow-elevated)]' : ''
-          }`}
+          className={`glass-bar rounded-2xl px-4 sm:px-5 h-14 flex items-center justify-between transition-shadow duration-300 ${scrolled ? 'shadow-[var(--shadow-elevated)]' : ''
+            }`}
         >
           {/* Brand Monogram */}
           <a
@@ -84,11 +82,10 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal }: NavbarProps) {
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
-                    isActive
+                  className={`relative px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${isActive
                       ? 'text-[var(--text-primary)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
+                    }`}
                 >
                   {isActive && (
                     <motion.span

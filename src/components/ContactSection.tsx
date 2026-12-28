@@ -43,7 +43,7 @@ export function ContactSection({ onOpenTerminal, prefill }: ContactSectionProps)
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`[Portfolio] ${topic} — from ${name || 'Visitor'}`);
+    const subject = encodeURIComponent(`[Portfolio] ${topic} - from ${name || 'Visitor'}`);
     const body = encodeURIComponent(
       `Hi Michael,\n\n${message || 'I would love to connect regarding an opportunity.'}\n\nBest,\n${name || 'Visitor'}\n${senderEmail ? `Reply to: ${senderEmail}` : ''}`
     );
@@ -264,11 +264,10 @@ export function ContactSection({ onOpenTerminal, prefill }: ContactSectionProps)
                       key={option}
                       type="button"
                       onClick={() => setTopic(option)}
-                      className={`px-3 py-1.5 rounded-lg font-mono-tech text-[11px] border transition-colors cursor-pointer ${
-                        topic === option
+                      className={`px-3 py-1.5 rounded-lg font-mono-tech text-[11px] border transition-colors cursor-pointer ${topic === option
                           ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
                           : 'bg-[var(--bg-secondary)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                      }`}
+                        }`}
                     >
                       {option}
                     </button>

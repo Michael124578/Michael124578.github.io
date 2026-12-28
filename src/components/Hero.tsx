@@ -140,13 +140,13 @@ export function Hero({ theme, onOpenTerminal }: HeroProps) {
               </h1>
 
               <p className="font-display text-xl sm:text-2xl text-[var(--text-secondary)] font-medium leading-snug max-w-2xl">
-                Engineering intelligent systems from{' '}
+                Engineering intelligent systems across{' '}
                 <span className="text-[var(--text-primary)] underline decoration-[var(--accent-border)] underline-offset-4">
-                  real-time silicon
+                  AI &amp; data analytics
                 </span>{' '}
                 to{' '}
                 <span className="text-[var(--text-primary)] underline decoration-[var(--cyan)]/40 underline-offset-4">
-                  autonomous robotics & cloud web scale
+                  autonomous robotics &amp; cloud web scale
                 </span>
                 .
               </p>
@@ -277,10 +277,10 @@ export function Hero({ theme, onOpenTerminal }: HeroProps) {
                 <div className="rounded-xl p-2.5 bg-[var(--bg-glass)] backdrop-blur-md border border-[var(--border-subtle)]">
                   <div className="flex items-center gap-1.5 text-[var(--emerald)] mb-0.5">
                     <Cpu className="w-3 h-3" />
-                    <span className="font-mono-tech text-[10px] font-semibold">RTOS/AI</span>
+                    <span className="font-mono-tech text-[10px] font-semibold">AI &amp; DATA</span>
                   </div>
                   <p className="text-[10px] text-[var(--text-muted)] leading-tight">
-                    Full-Stack Core
+                    ML · Spark · SQL
                   </p>
                 </div>
               </div>

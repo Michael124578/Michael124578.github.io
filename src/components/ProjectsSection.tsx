@@ -43,7 +43,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               Constraints.
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-              Every project below includes an interactive system architecture dossier — click any card
+              Every project below includes an interactive system architecture dossier - click any card
               to inspect its data flows, hardware topology, and technical execution.
             </p>
           </div>
@@ -63,11 +63,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`relative px-3 py-2 rounded-xl text-xs font-medium inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap ${
-                    isActive
+                  className={`relative px-3 py-2 rounded-xl text-xs font-medium inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap ${isActive
                       ? 'text-white'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
+                    }`}
                 >
                   {isActive && (
                     <motion.span
@@ -80,11 +79,10 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   <span className="relative z-10 sm:hidden">{tab.shortLabel}</span>
                   <span className="relative z-10 hidden sm:inline">{tab.label}</span>
                   <span
-                    className={`relative z-10 font-mono-tech text-[10px] px-1.5 py-0.5 rounded-md ${
-                      isActive
+                    className={`relative z-10 font-mono-tech text-[10px] px-1.5 py-0.5 rounded-md ${isActive
                         ? 'bg-white/20 text-white'
                         : 'bg-[var(--bg-secondary)] text-[var(--text-muted)]'
-                    }`}
+                      }`}
                   >
                     {count}
                   </span>
