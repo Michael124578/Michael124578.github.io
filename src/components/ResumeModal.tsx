@@ -282,9 +282,14 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     <h3 className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
                       Languages
                     </h3>
-                    <p className="text-xs text-[var(--text-secondary)]">
-                      {SPOKEN_LANGUAGES.map((l) => `${l.language} (${l.certification})`).join(' · ')}
-                    </p>
+                    <ul className="space-y-0.5 text-xs text-[var(--text-secondary)]">
+                      {SPOKEN_LANGUAGES.map((l) => (
+                        <li key={l.language}>
+                          <strong className="text-[var(--text-primary)]">{l.language}</strong> -{' '}
+                          {l.certification}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>

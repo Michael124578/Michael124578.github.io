@@ -164,7 +164,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+    <div className="min-h-screen portfolio-backdrop text-[var(--text-primary)]">
       <IntroSplash />
 
       <div className="portfolio-main-shell">

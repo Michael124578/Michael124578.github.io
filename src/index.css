@@ -2,25 +2,25 @@
 
 :root,
 [data-theme="dark"] {
-  --bg-primary: #080a0d;
-  --bg-secondary: #0e1217;
-  --bg-card: #12171e;
-  --bg-card-hover: #171d26;
-  --bg-glass: rgba(12, 15, 20, 0.78);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-primary: #f4f5f7;
-  --text-secondary: #9ba5b4;
-  --text-muted: #647082;
+  --bg-primary: #070b13;
+  --bg-secondary: #0b111c;
+  --bg-card: #0e1522;
+  --bg-card-hover: #131c2e;
+  --bg-glass: rgba(10, 15, 26, 0.8);
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --text-primary: #f4f6fa;
+  --text-secondary: #98a4b8;
+  --text-muted: #64748b;
   --accent: #ff5a1f;
   --accent-soft: rgba(255, 90, 31, 0.14);
-  --accent-border: rgba(255, 90, 31, 0.35);
+  --accent-border: rgba(255, 90, 31, 0.36);
   --cyan: #22d3ee;
   --cyan-soft: rgba(34, 211, 238, 0.12);
   --emerald: #10b981;
   --emerald-soft: rgba(16, 185, 129, 0.12);
-  --grid-line: rgba(255, 255, 255, 0.032);
-  --shadow-elevated: 0 24px 64px -20px rgba(0, 0, 0, 0.72);
+  --grid-line: rgba(148, 163, 184, 0.04);
+  --shadow-elevated: 0 24px 64px -20px rgba(0, 0, 0, 0.78);
 }
 
 [data-theme="light"] {
@@ -100,6 +100,29 @@
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Option A (Dark Mode Only): Deep Midnight Blueprint + 24px PCB Dot-Matrix + Ambient Vignettes */
+:root .portfolio-backdrop,
+[data-theme="dark"] .portfolio-backdrop {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(255, 90, 31, 0.11), transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(34, 211, 238, 0.09), transparent 42%),
+    radial-gradient(circle at 50% 45%, rgba(30, 58, 138, 0.10), transparent 55%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  background-attachment: fixed, fixed, fixed, scroll;
+}
+
+[data-theme="dark"] .bg-engineering-grid {
+  background-image: none;
+}
+
+/* Keep Light Mode background completely untouched */
+[data-theme="light"] .portfolio-backdrop {
+  background-color: var(--bg-primary);
+  background-image: none;
 }
 
 .surface-card {
