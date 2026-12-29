@@ -14,6 +14,7 @@ interface CommandTerminalProps {
   onToggleTheme: () => void;
   onSelectProject: (project: ProjectItem) => void;
   onOpenResume: () => void;
+  onOpenRoleFit: () => void;
 }
 
 interface LogLine {
@@ -22,10 +23,12 @@ interface LogLine {
   text: string;
 }
 
-const QUICK_COMMANDS = ['neofetch', 'whoami', 'projects', 'rover', 'skills', 'open resume', 'theme'];
+const QUICK_COMMANDS = ['neofetch', 'fit', 'play dino', 'projects', 'rover', 'open resume', 'theme'];
 const ALL_COMMANDS = [
   'help',
   'neofetch',
+  'fit',
+  'play dino',
   'whoami',
   'projects',
   'rover',
@@ -54,6 +57,7 @@ export function CommandTerminal({
   onToggleTheme,
   onSelectProject,
   onOpenResume,
+  onOpenRoleFit,
 }: CommandTerminalProps) {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
@@ -149,9 +153,28 @@ export function CommandTerminal({
     switch (cmd) {
       case 'help':
         push(
-          'Commands: neofetch | whoami | projects | rover | waii | skills | certs | open <github|linkedin|resume> | goto <section> | copy email | theme | clear | exit'
+          'Commands: neofetch | fit | play dino | whoami | projects | rover | waii | skills | certs | open <github|linkedin|resume> | goto <section> | copy email | theme | clear | exit'
         );
         break;
+      case 'fit':
+        push('Launching Interactive JD Role Fit Analyzer...', 'accent');
+        setTimeout(() => {
+          onClose();
+          onOpenRoleFit();
+        }, 250);
+        break;
+      case 'play dino':
+      case 'dino': {
+        const dino = PROJECTS.find((p) => p.id === 'chrome-dino-rl');
+        if (dino) {
+          push('Launching Human vs. Q-Learning Dino Race (SYS-06)...', 'accent');
+          setTimeout(() => {
+            onClose();
+            onSelectProject(dino);
+          }, 250);
+        }
+        break;
+      }
       case 'neofetch':
         push('┌──────────────────────────────────────────────────┐', 'accent');
         push('│  MK-OS v3.0  //  michael@jetson-agx              │', 'accent');

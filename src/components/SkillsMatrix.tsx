@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Languages, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, Languages, Sparkles, X, Network, LayoutGrid } from 'lucide-react';
 import {
   INDUSTRY_TRAINING,
   PROJECTS,
@@ -10,15 +10,18 @@ import {
   type ProjectItem,
 } from '../data/portfolioData';
 import type { RecruiterLens } from './Hero';
+import { CareerKnowledgeGraph } from './CareerKnowledgeGraph';
 
 interface SkillsMatrixProps {
   lens: RecruiterLens;
   forcedSkill?: string | null;
   onSelectProject: (project: ProjectItem) => void;
+  onOpenRoleFit: () => void;
 }
 
-export function SkillsMatrix({ lens, forcedSkill, onSelectProject }: SkillsMatrixProps) {
+export function SkillsMatrix({ lens, forcedSkill, onSelectProject, onOpenRoleFit }: SkillsMatrixProps) {
   const [selectedSkill, setSelectedSkill] = useState<string>('Python');
+  const [viewMode, setViewMode] = useState<'matrix' | 'graph'>('matrix');
 
   useEffect(() => {
     if (forcedSkill) {
@@ -68,13 +71,49 @@ export function SkillsMatrix({ lens, forcedSkill, onSelectProject }: SkillsMatri
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] font-mono-tech text-xs text-[var(--accent)] self-start">
-            <Sparkles className="w-3.5 h-3.5" />
-            Interactive Cross-Reference Active
+          <div className="flex flex-wrap items-center gap-2 self-start lg:self-end">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
+              <button
+                type="button"
+                onClick={() => setViewMode('matrix')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono-tech text-xs transition-colors cursor-pointer ${
+                  viewMode === 'matrix'
+                    ? 'bg-[var(--accent)] text-white'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                Matrix
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('graph')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono-tech text-xs transition-colors cursor-pointer ${
+                  viewMode === 'graph'
+                    ? 'bg-[var(--accent)] text-white'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                <Network className="w-3.5 h-3.5" />
+                Knowledge Graph
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={onOpenRoleFit}
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:brightness-110 font-mono-tech text-xs text-[var(--accent)] transition-all cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              Check Role Fit (Paste JD)
+            </button>
           </div>
         </div>
 
-        {/* Main Grid: Skills Left (8 cols) + Live Cross-Reference & Languages Right (4 cols) */}
+        {viewMode === 'graph' ? (
+          <CareerKnowledgeGraph onSelectProject={onSelectProject} />
+        ) : (
+        /* Main Grid: Skills Left (8 cols) + Live Cross-Reference & Languages Right (4 cols) */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Skill Groups */}
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -250,6 +289,7 @@ export function SkillsMatrix({ lens, forcedSkill, onSelectProject }: SkillsMatri
             </div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );

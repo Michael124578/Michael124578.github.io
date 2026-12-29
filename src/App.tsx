@@ -24,6 +24,9 @@ const PortfolioAssistant = lazy(() =>
 const ResumeModal = lazy(() =>
   import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal }))
 );
+const RoleFitModal = lazy(() =>
+  import('./components/RoleFitModal').then((m) => ({ default: m.RoleFitModal }))
+);
 
 function parseInitialLens(): RecruiterLens {
   if (typeof window === 'undefined') return 'ai-data';
@@ -50,6 +53,7 @@ export function App() {
 
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(parseInitialProject);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [roleFitOpen, setRoleFitOpen] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(() => {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('resume') === '1';
@@ -138,6 +142,17 @@ export function App() {
     }, 150);
   };
 
+  const handleDraftTailoredEmail = (topic: string, message: string) => {
+    setContactPrefill({
+      topic,
+      message,
+      nonce: Date.now(),
+    });
+    setTimeout(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    }, 150);
+  };
+
   const handleMeshNodeClick = (label: string) => {
     const projectMap: Record<string, string> = {
       ROS2: 'asu-roar-rover',
@@ -192,6 +207,7 @@ export function App() {
             lens={lens}
             forcedSkill={forcedSkill}
             onSelectProject={setSelectedProject}
+            onOpenRoleFit={() => setRoleFitOpen(true)}
           />
           <BeyondEngineering />
           <ContactSection
@@ -225,6 +241,7 @@ export function App() {
             onToggleTheme={toggleTheme}
             onSelectProject={setSelectedProject}
             onOpenResume={() => setResumeOpen(true)}
+            onOpenRoleFit={() => setRoleFitOpen(true)}
           />
         )}
       </Suspense>
@@ -232,6 +249,17 @@ export function App() {
       <Suspense fallback={null}>
         {resumeOpen && (
           <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+        )}
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {roleFitOpen && (
+          <RoleFitModal
+            isOpen={roleFitOpen}
+            onClose={() => setRoleFitOpen(false)}
+            onSelectProject={setSelectedProject}
+            onDraftTailoredEmail={handleDraftTailoredEmail}
+          />
         )}
       </Suspense>
     </div>

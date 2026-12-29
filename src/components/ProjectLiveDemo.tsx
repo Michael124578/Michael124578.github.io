@@ -13,6 +13,7 @@ import {
   Sliders,
   Database,
 } from 'lucide-react';
+import { DinoVsAiGame } from './DinoVsAiGame';
 
 interface ProjectLiveDemoProps {
   projectId: string;
@@ -561,8 +562,9 @@ function PlateRecognitionLab() {
   );
 }
 
-/* 6. Chrome Dino RL - Interactive Q-Learning Curve & Policy Lab */
+/* 6. Chrome Dino RL - Playable Human vs. Q-Learning Race + Policy Lab */
 function DinoRlLab() {
+  const [mode, setMode] = useState<'race' | 'policy'>('race');
   const [episodes, setEpisodes] = useState(650);
   const [obstacle, setObstacle] = useState<'cactus' | 'bird'>('cactus');
 
@@ -576,6 +578,35 @@ function DinoRlLab() {
 
   return (
     <div className="space-y-3">
+      <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
+        <button
+          type="button"
+          onClick={() => setMode('race')}
+          className={`px-3 py-1 rounded-lg font-mono-tech text-[10px] transition-colors cursor-pointer ${
+            mode === 'race'
+              ? 'bg-[var(--accent)] text-white'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          Play vs. Q-Learning AI
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode('policy')}
+          className={`px-3 py-1 rounded-lg font-mono-tech text-[10px] transition-colors cursor-pointer ${
+            mode === 'policy'
+              ? 'bg-[var(--accent)] text-white'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          Policy &amp; Reward Curve
+        </button>
+      </div>
+
+      {mode === 'race' ? (
+        <DinoVsAiGame />
+      ) : (
+      <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <label className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-primary)]">
           <span>Episodes: <strong>{episodes}</strong></span>
@@ -665,6 +696,8 @@ function DinoRlLab() {
           </div>
         </div>
       </div>
+      </div>
+      )}
     </div>
   );
 }
