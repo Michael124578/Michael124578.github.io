@@ -24,13 +24,14 @@ const NODES: GraphNode[] = [
   { id: 's-ros', label: 'ROS2 / Docker', kind: 'skill', x: 96, y: 310, detail: 'Containerized Linux & robotics autonomy on NVIDIA Jetson AGX Xavier.' },
   { id: 's-rtos', label: 'C / FreeRTOS', kind: 'skill', x: 96, y: 394, detail: 'Deterministic ARM Cortex-M4 firmware, UART protocols & custom ISRs.' },
 
-  // Center Column: Deployed Projects
-  { id: 'p-llm', label: 'Distributed LLM', kind: 'project', x: 390, y: 54, detail: 'Master-Worker containerized local Ollama inference cluster.', projectId: 'distributed-ai-inference' },
-  { id: 'p-alpr', label: 'YOLO Plate CV', kind: 'project', x: 390, y: 122, detail: 'Custom YOLO + OpenCV homography license plate recognition.', projectId: 'license-plate-recognition' },
-  { id: 'p-dino', label: 'Q-Learning Dino', kind: 'project', x: 390, y: 190, detail: 'Self-play Reinforcement Learning agent mastering Chrome Dino.', projectId: 'chrome-dino-rl' },
-  { id: 'p-rover', label: 'ROAR Rover #6', kind: 'project', x: 390, y: 258, detail: 'ERC 2026 Poland #6 globally qualified autonomous rover.', projectId: 'asu-roar-rover' },
-  { id: 'p-waii', label: 'WAII Plus 1.7M+', kind: 'project', x: 390, y: 326, detail: 'React safety platform reaching 1.7M+ school students.', projectId: 'waii-plus' },
-  { id: 'p-ecu', label: 'Dual-ECU Locker', kind: 'project', x: 390, y: 394, detail: 'Isolated Dual-TM4C123 FreeRTOS & UART security architecture.', projectId: 'dual-ecu-door-locker' },
+  // Center Column: All 7 Deployed Projects
+  { id: 'p-llm', label: 'Distributed LLM', kind: 'project', x: 390, y: 42, detail: 'Master-Worker containerized local Ollama inference cluster.', projectId: 'distributed-ai-inference' },
+  { id: 'p-alpr', label: 'YOLO Plate CV', kind: 'project', x: 390, y: 102, detail: 'Custom YOLO + OpenCV homography license plate recognition.', projectId: 'license-plate-recognition' },
+  { id: 'p-dino', label: 'Q-Learning Dino', kind: 'project', x: 390, y: 162, detail: 'Self-play Reinforcement Learning agent mastering Chrome Dino.', projectId: 'chrome-dino-rl' },
+  { id: 'p-rover', label: 'ROAR Rover #6', kind: 'project', x: 390, y: 222, detail: 'ERC 2026 Poland #6 globally qualified autonomous rover.', projectId: 'asu-roar-rover' },
+  { id: 'p-waii', label: 'WAII Plus 1.7M+', kind: 'project', x: 390, y: 282, detail: 'React safety platform reaching 1.7M+ school students.', projectId: 'waii-plus' },
+  { id: 'p-lms', label: 'Modular Java LMS', kind: 'project', x: 390, y: 342, detail: 'Strict-OOP Java Library Management System with low-latency SQL indexing.', projectId: 'library-management-java' },
+  { id: 'p-ecu', label: 'Dual-ECU Locker', kind: 'project', x: 390, y: 402, detail: 'Isolated Dual-TM4C123 FreeRTOS & UART security architecture.', projectId: 'dual-ecu-door-locker' },
 
   // Right Column: Credentials & Degrees
   { id: 'c-bigdata', label: 'HCIA-Big Data', kind: 'credential', x: 675, y: 92, detail: 'Huawei & NTI Big Data Engineering Residency (Spark, Hadoop, HDFS).' },
@@ -47,6 +48,7 @@ const EDGES: [string, string][] = [
   ['s-sql', 'p-llm'],
   ['s-sql', 'c-bigdata'],
   ['s-sql', 'p-waii'],
+  ['s-sql', 'p-lms'],
   ['s-vision', 'p-alpr'],
   ['s-vision', 'c-ai'],
   ['s-vision', 'p-rover'],
@@ -59,6 +61,7 @@ const EDGES: [string, string][] = [
   ['p-dino', 'c-ai'],
   ['p-rover', 'c-erc'],
   ['p-waii', 'c-degree'],
+  ['p-lms', 'c-degree'],
   ['p-ecu', 'c-degree'],
 ];
 

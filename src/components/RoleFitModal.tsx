@@ -147,14 +147,13 @@ export function RoleFitModal({
       rule.keywords.some((kw) => padded.includes(kw))
     );
 
-    // Score scales cleanly with matched depth (minimum 64% when some engineering text is pasted, up to 98%)
+    // Honest proportional scoring based on matched capability clusters
     const wordCount = jdText.trim().split(/\s+/).filter(Boolean).length;
+    const scoreByCount = [14, 36, 54, 68, 78, 86, 92, 96];
     const rawScore =
       wordCount < 4
         ? 0
-        : matched.length === 0
-          ? 52
-          : Math.min(98, 62 + matched.length * 7);
+        : scoreByCount[Math.min(matched.length, scoreByCount.length - 1)];
 
     const matchedProjectIds = Array.from(
       new Set(matched.map((m) => m.projectId).filter((id): id is string => Boolean(id)))
@@ -311,12 +310,24 @@ export function RoleFitModal({
                       <span className="font-display font-bold text-3xl text-[var(--text-primary)]">
                         {analysis.score}%
                       </span>
-                      <span className="font-mono-tech text-[9px] uppercase text-[var(--emerald)]">
-                        {analysis.score >= 85
+                      <span
+                        className={`font-mono-tech text-[9px] uppercase ${
+                          analysis.score >= 80
+                            ? 'text-[var(--emerald)]'
+                            : analysis.score >= 55
+                              ? 'text-[var(--cyan)]'
+                              : analysis.score >= 30
+                                ? 'text-[var(--accent)]'
+                                : 'text-[var(--text-muted)]'
+                        }`}
+                      >
+                        {analysis.score >= 80
                           ? 'Strong Fit'
-                          : analysis.score >= 70
+                          : analysis.score >= 55
                             ? 'Solid Fit'
-                            : 'Transferable'}
+                            : analysis.score >= 30
+                              ? 'Partial Fit'
+                              : 'Low Match'}
                       </span>
                     </div>
                   </div>
