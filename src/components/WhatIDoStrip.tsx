@@ -150,7 +150,7 @@ export function WhatIDoStrip({ onSelectProject }: WhatIDoStripProps) {
         {/* Compact Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="section-label">00 // Computer Engineering Bus</span>
+            <span className="section-label">01 // Computer Engineering Bus</span>
             <h2 className="font-display font-bold text-2xl sm:text-4xl tracking-tight text-[var(--text-primary)]">
               Hardware-to-AI{' '}
               <span className="font-serif-editorial italic font-normal text-[var(--accent)]">

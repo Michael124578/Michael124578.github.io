@@ -43,7 +43,7 @@ export function ProjectsSection({ lens, onSelectProject }: ProjectsSectionProps)
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="space-y-3 max-w-2xl">
-            <span className="section-label">01 // Engineered Systems</span>
+            <span className="section-label">02 // Engineered Systems</span>
             <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-[var(--text-primary)]">
               Built for{' '}
               <span className="font-serif-editorial italic font-normal text-[var(--accent)]">

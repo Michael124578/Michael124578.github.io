@@ -17,7 +17,7 @@ function DrawnM() {
         strokeLinejoin="round"
         initial={{ pathLength: 0, opacity: 0.4 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
+        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1], delay: 0.03 }}
       />
     </svg>
   );
@@ -39,7 +39,7 @@ function DrawnN() {
         strokeLinejoin="round"
         initial={{ pathLength: 0, opacity: 0.4 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.42 }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1], delay: 0.28 }}
       />
     </svg>
   );
@@ -61,7 +61,7 @@ function DrawnK() {
         strokeLinejoin="round"
         initial={{ pathLength: 0, opacity: 0.4 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1], delay: 0.72 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1], delay: 0.52 }}
       />
       <motion.path
         d="M 36 9 C 28 17, 19 23, 12 28 C 21 33, 29 40, 38 46"
@@ -72,7 +72,7 @@ function DrawnK() {
         strokeLinejoin="round"
         initial={{ pathLength: 0, opacity: 0.4 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1], delay: 0.88 }}
+        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1], delay: 0.64 }}
       />
     </svg>
   );
@@ -90,7 +90,7 @@ export function IntroSplash() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const timer = setTimeout(() => setVisible(false), prefersReduced ? 650 : 1850);
+    const timer = setTimeout(() => setVisible(false), prefersReduced ? 500 : 1350);
     return () => {
       clearTimeout(timer);
       document.body.style.overflow = prevOverflow;
@@ -103,7 +103,7 @@ export function IntroSplash() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.45, ease: 'easeInOut' }}
+          transition={{ duration: 0.35, ease: 'easeInOut' }}
           onClick={() => setVisible(false)}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--bg-primary)] select-none cursor-pointer no-print"
           aria-hidden="true"
@@ -115,7 +115,7 @@ export function IntroSplash() {
                 <motion.span
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.35, delay: 0.35 }}
+                  transition={{ duration: 0.28, delay: 0.24 }}
                 >
                   ichael
                 </motion.span>
@@ -126,7 +126,7 @@ export function IntroSplash() {
                 <motion.span
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.35, delay: 0.68 }}
+                  transition={{ duration: 0.28, delay: 0.48 }}
                 >
                   agi
                 </motion.span>
@@ -137,7 +137,7 @@ export function IntroSplash() {
                 <motion.span
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.35, delay: 1.02 }}
+                  transition={{ duration: 0.28, delay: 0.74 }}
                 >
                   amal
                 </motion.span>
@@ -148,7 +148,7 @@ export function IntroSplash() {
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full w-full origin-left bg-gradient-to-r from-[var(--accent)] to-[var(--cyan)]"
               />
             </div>
@@ -156,7 +156,7 @@ export function IntroSplash() {
             <motion.span
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.7 }}
-              transition={{ duration: 0.4, delay: 0.9 }}
+              transition={{ duration: 0.3, delay: 0.6 }}
               className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--text-muted)]"
             >
               AI · Data Analytics · Computer Engineering

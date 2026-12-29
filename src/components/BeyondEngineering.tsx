@@ -232,7 +232,7 @@ export function BeyondEngineering() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="space-y-3 max-w-2xl">
-          <span className="section-label">04 // Leadership, Culture & Strategy</span>
+          <span className="section-label">05 // Leadership, Culture &amp; Strategy</span>
           <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-[var(--text-primary)]">
             Beyond the{' '}
             <span className="font-serif-editorial italic font-normal text-[var(--accent)]">

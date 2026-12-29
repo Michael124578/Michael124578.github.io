@@ -32,57 +32,120 @@ const QUICK_PROMPTS = [
 
 function buildAnswer(query: string): Omit<AssistantMessage, 'id' | 'role'> {
   const q = query.toLowerCase();
+  const parts: string[] = [];
+  const projectIds = new Set<string>();
+  let sectionTarget: string | undefined;
 
-  if (q.includes('data') || q.includes('spark') || q.includes('hadoop') || q.includes('sql') || q.includes('analyst')) {
-    return {
-      text: `Michael brings verified Big Data & Analytics depth: he completed the Huawei & NTI Big Data Engineering Residency (HCIA-Big Data V3.5) building scalable Apache Spark, Hadoop, and HDFS pipelines, paired with SQL, Python, Excel, and coursework in Big-Data Analysis & Probability/Statistics at Ain Shams x UEL.`,
-      projectIds: ['distributed-ai-inference', 'library-management-java'],
-      sectionTarget: 'experience',
-    };
+  const isData =
+    q.includes('data') ||
+    q.includes('spark') ||
+    q.includes('hadoop') ||
+    q.includes('sql') ||
+    q.includes('analyst') ||
+    q.includes('big data');
+  const isAi =
+    q.includes('ai') ||
+    q.includes('ml') ||
+    q.includes('machine learning') ||
+    q.includes('deep learning') ||
+    q.includes('yolo') ||
+    q.includes('llm') ||
+    q.includes('python') ||
+    q.includes('pytorch') ||
+    q.includes('hire');
+  const isRobotics =
+    q.includes('rover') ||
+    q.includes('erc') ||
+    q.includes('robot') ||
+    q.includes('embedded') ||
+    q.includes('rtos') ||
+    q.includes('jetson') ||
+    q.includes('freertos');
+  const isWeb =
+    q.includes('web') ||
+    q.includes('react') ||
+    q.includes('full') ||
+    q.includes('waii') ||
+    q.includes('java');
+  const isEdu =
+    q.includes('edu') ||
+    q.includes('gpa') ||
+    q.includes('lang') ||
+    q.includes('cert') ||
+    q.includes('degree') ||
+    q.includes('university');
+  const isContact =
+    q.includes('contact') ||
+    q.includes('email') ||
+    q.includes('phone') ||
+    q.includes('github') ||
+    q.includes('linkedin') ||
+    q.includes('cv') ||
+    q.includes('resume');
+
+  if (isData) {
+    parts.push(
+      'Data & Big Data: Completed the Huawei & NTI Big Data Engineering Residency (HCIA-Big Data V3.5) building scalable Apache Spark, Hadoop, and HDFS pipelines, paired with SQL, Python, Excel, and coursework in Big-Data Analysis & Probability/Statistics.'
+    );
+    projectIds.add('distributed-ai-inference');
+    projectIds.add('library-management-java');
+    sectionTarget ??= 'experience';
   }
 
-  if (q.includes('ai') || q.includes('ml') || q.includes('machine learning') || q.includes('yolo') || q.includes('llm') || q.includes('hire')) {
-    return {
-      text: `For AI & Data roles, Michael combines Huawei & NTI HCIA-AI V3.5 & HCIA-Big Data V3.5 residencies with production-grade systems: a Dockerized Master-Worker Distributed LLM Cluster (Ollama + Python), a custom YOLO + OpenCV License Plate Recognition pipeline, a Q-Learning RL agent, and #6 globally ranked ERC 2026 autonomous rover perception on Jetson AGX Xavier.`,
-      projectIds: ['distributed-ai-inference', 'license-plate-recognition', 'chrome-dino-rl', 'asu-roar-rover'],
-      sectionTarget: 'projects',
-    };
+  if (isAi) {
+    parts.push(
+      'AI & ML Systems: Huawei & NTI HCIA-AI V3.5 certified with production-grade systems including a Dockerized Master-Worker Distributed LLM Cluster (Ollama + Python), a custom YOLO + OpenCV Egyptian License Plate Detector, and a Q-Learning RL agent.'
+    );
+    projectIds.add('distributed-ai-inference');
+    projectIds.add('license-plate-recognition');
+    projectIds.add('chrome-dino-rl');
+    sectionTarget ??= 'projects';
   }
 
-  if (q.includes('rover') || q.includes('erc') || q.includes('robot') || q.includes('embedded') || q.includes('rtos')) {
-    return {
-      text: `Michael supervised cross-functional autonomy teams for ASU ROAR, qualifying #6 globally for ERC 2026 in Poland on Jetson AGX Xavier (ROS2 + Docker). On the embedded side, he built a Dual-ECU TM4C123 Door Locker using FreeRTOS, UART framing, and custom ISRs.`,
-      projectIds: ['asu-roar-rover', 'dual-ecu-door-locker'],
-      sectionTarget: 'projects',
-    };
+  if (isRobotics) {
+    parts.push(
+      'Robotics & Embedded: Supervised cross-functional autonomy teams for ASU ROAR, qualifying #6 globally for ERC 2026 in Poland on Jetson AGX Xavier (ROS2 + Docker), plus built Dual-ECU TM4C123 FreeRTOS firmware with UART framing and custom ISRs.'
+    );
+    projectIds.add('asu-roar-rover');
+    projectIds.add('dual-ecu-door-locker');
+    sectionTarget ??= 'projects';
   }
 
-  if (q.includes('web') || q.includes('react') || q.includes('full') || q.includes('waii')) {
-    return {
-      text: `Michael engineered responsive React components for WAII Plus - an industry-sponsored e-learning platform (Rashid Petroleum & Burullus Gas) reaching 1.7M+ school students across Beheira, earning official recognition from Ain Shams University Engineering.`,
-      projectIds: ['waii-plus'],
-      sectionTarget: 'projects',
-    };
+  if (isWeb) {
+    parts.push(
+      'Full-Stack & Apps: Built responsive React modules for WAII Plus (Rashid Petroleum & Burullus Gas) reaching 1.7M+ Beheira school students, plus a strict-OOP indexed Java Library Management System.'
+    );
+    projectIds.add('waii-plus');
+    projectIds.add('library-management-java');
+    sectionTarget ??= 'projects';
   }
 
-  if (q.includes('edu') || q.includes('gpa') || q.includes('lang') || q.includes('cert') || q.includes('degree')) {
+  if (isEdu) {
     const langs = SPOKEN_LANGUAGES.map((l) => `${l.language} (${l.certification})`).join(', ');
-    return {
-      text: `Michael is pursuing a Dual Degree in Computer Engineering & Software Systems at ${EDUCATION[0].institution} (${EDUCATION[0].metric}, ${EDUCATION[0].period}), holds ${CERTIFICATES.length} verified certifications (including HCIA-AI, HCIA-Big Data, and Wharton Financial Accounting), and is trilingual: ${langs}.`,
-      sectionTarget: 'experience',
-    };
+    parts.push(
+      `Education & Credentials: Dual Degree at ${EDUCATION[0].institution} (${EDUCATION[0].metric}, ${EDUCATION[0].period}), ${CERTIFICATES.length} verified certificates (HCIA-AI, HCIA-Big Data, Wharton, ERC), trilingual in ${langs}.`
+    );
+    sectionTarget ??= 'experience';
   }
 
-  if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('github') || q.includes('linkedin')) {
+  if (isContact) {
+    parts.push(
+      `Contact: Reach Michael at ${PROFILE.email} or ${PROFILE.phone} (${PROFILE.location}). You can also download his real PDF CV directly from the Hero or Navbar.`
+    );
+    sectionTarget ??= 'contact';
+  }
+
+  if (parts.length > 0) {
     return {
-      text: `You can reach Michael directly at ${PROFILE.email} or ${PROFILE.phone}. He is based in ${PROFILE.location} and is currently ${PROFILE.availability.toLowerCase()}.`,
-      sectionTarget: 'contact',
+      text: parts.join(' '),
+      projectIds: Array.from(projectIds).slice(0, 4),
+      sectionTarget,
     };
   }
 
   const residencies = INDUSTRY_TRAINING.map((t) => `${t.title} (${t.badge})`).join(' & ');
   return {
-    text: `Michael Nagi Kamal is an AI Engineer & Data Analyst (Ain Shams x UEL, GPA 3.18) with ${residencies}, #6 global ERC 2026 rover qualification, and 1.7M+ student reach on WAII Plus. Ask me about his AI projects, Big Data/SQL stack, Robotics, or Education!`,
+    text: `Michael Nagi Kamal is an AI Engineer & Data Analyst (Ain Shams x UEL, GPA 3.18) with ${residencies}, #6 global ERC 2026 rover qualification, and 1.7M+ student reach on WAII Plus. Ask me about his AI projects, Big Data/SQL stack, Robotics, GPA, or contact info!`,
     projectIds: ['asu-roar-rover', 'distributed-ai-inference'],
     sectionTarget: 'skills',
   };
@@ -185,8 +248,8 @@ export function PortfolioAssistant({ onSelectProject }: PortfolioAssistantProps)
                 >
                   <div
                     className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${m.role === 'user'
-                        ? 'bg-[var(--accent)] text-white'
-                        : 'bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)]'
+                      ? 'bg-[var(--accent)] text-white'
+                      : 'bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)]'
                       }`}
                   >
                     {m.text}

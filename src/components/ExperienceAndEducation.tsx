@@ -16,7 +16,7 @@ export function ExperienceAndEducation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="space-y-3 max-w-2xl">
-          <span className="section-label">02 // Training, Academia & Credentials</span>
+          <span className="section-label">03 // Training, Academia &amp; Credentials</span>
           <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-[var(--text-primary)]">
             Grounded in{' '}
             <span className="font-serif-editorial italic font-normal text-[var(--accent)]">

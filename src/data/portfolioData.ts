@@ -808,6 +808,40 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface PublicRepoEvidence {
+  name: string;
+  label: string;
+  url: string;
+  skills: string[];
+}
+
+export const PUBLIC_REPO_EVIDENCE: PublicRepoEvidence[] = [
+  {
+    name: 'Smart_Parking_Garage_System_Gate_Project',
+    label: 'Smart Parking Gate (Tiva-C + FreeRTOS)',
+    url: 'https://github.com/Michael124578/Smart_Parking_Garage_System_Gate_Project',
+    skills: ['C', 'FreeRTOS', 'TM4C123', 'Embedded Systems'],
+  },
+  {
+    name: 'Automata_Project',
+    label: 'Automata Theory Interactive JavaFX Suite',
+    url: 'https://github.com/Michael124578/Automata_Project',
+    skills: ['Java', 'C', 'Problem Solving', 'Software Development'],
+  },
+  {
+    name: 'Egyptian_Car_License_Plate_Detector',
+    label: 'Egyptian Car ALPR (YOLO + OpenCV)',
+    url: 'https://github.com/Michael124578/Egyptian_Car_License_Plate_Detector',
+    skills: ['Python', 'YOLO', 'OpenCV', 'PyTorch'],
+  },
+  {
+    name: 'Dino-Q-Learning-Bot',
+    label: 'Chrome Dino Q-Learning RL Bot',
+    url: 'https://github.com/Michael124578/Dino-Q-Learning-Bot',
+    skills: ['Python', 'OpenCV', 'Machine Learning'],
+  },
+];
+
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'ai-data',
@@ -817,9 +851,9 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: 'languages',
-    label: 'Programming & Hardware Languages',
-    description: 'From HDL silicon synthesis to high-level AI & web systems',
-    items: ['Python', 'C++', 'C', 'Java', 'JS', 'SQL', 'HTML', 'CSS', 'MATLAB', 'VHDL', 'Verilog'],
+    label: 'Systems & Hardware Languages',
+    description: 'From HDL silicon synthesis to embedded C/C++, Java & web scripts',
+    items: ['C++', 'C', 'Java', 'JS', 'HTML', 'CSS', 'MATLAB', 'VHDL', 'Verilog'],
   },
   {
     id: 'frameworks',

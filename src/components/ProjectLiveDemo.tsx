@@ -43,6 +43,10 @@ export function ProjectLiveDemo({ projectId }: ProjectLiveDemoProps) {
       {projectId === 'license-plate-recognition' && <PlateRecognitionLab />}
       {projectId === 'chrome-dino-rl' && <DinoRlLab />}
       {projectId === 'library-management-java' && <JavaLmsLab />}
+
+      <p className="pt-2 border-t border-[var(--border-subtle)] font-mono-tech text-[10px] text-[var(--text-muted)]">
+        Interactive architecture simulation modeling the deployed system behavior &amp; telemetry.
+      </p>
     </div>
   );
 }

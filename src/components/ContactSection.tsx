@@ -88,7 +88,7 @@ export function ContactSection({ onOpenTerminal, onOpenResume, prefill }: Contac
           {/* Left Column: Pitch & Direct Channels */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <span className="section-label">05 // Direct Dispatch</span>
+              <span className="section-label">06 // Direct Dispatch</span>
               <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-[var(--text-primary)] leading-[1.08]">
                 Let’s Engineer Something{' '}
                 <span className="font-serif-editorial italic font-normal text-[var(--accent)]">

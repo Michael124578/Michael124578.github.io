@@ -4,6 +4,7 @@ import { ArrowUpRight, Languages, Sparkles, X } from 'lucide-react';
 import {
   INDUSTRY_TRAINING,
   PROJECTS,
+  PUBLIC_REPO_EVIDENCE,
   SKILL_GROUPS,
   SPOKEN_LANGUAGES,
   type ProjectItem,
@@ -43,7 +44,8 @@ export function SkillsMatrix({ lens, forcedSkill, onSelectProject }: SkillsMatri
 
     const matchedProjects = PROJECTS.filter((p) => p.techStack.some(isMatch));
     const matchedTraining = INDUSTRY_TRAINING.filter((tr) => tr.skills.some(isMatch));
-    return { matchedProjects, matchedTraining };
+    const matchedRepos = PUBLIC_REPO_EVIDENCE.filter((repo) => repo.skills.some(isMatch));
+    return { matchedProjects, matchedTraining, matchedRepos };
   }, [selectedSkill]);
 
   return (
@@ -52,7 +54,7 @@ export function SkillsMatrix({ lens, forcedSkill, onSelectProject }: SkillsMatri
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <span className="section-label">03 // Technical Arsenal</span>
+            <span className="section-label">04 // Technical Arsenal</span>
             <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-[var(--text-primary)]">
               Full-Spectrum{' '}
               <span className="font-serif-editorial italic font-normal text-[var(--accent)]">
@@ -148,7 +150,9 @@ export function SkillsMatrix({ lens, forcedSkill, onSelectProject }: SkillsMatri
                 )}
               </div>
 
-              {matches.matchedProjects.length === 0 && matches.matchedTraining.length === 0 ? (
+              {matches.matchedProjects.length === 0 &&
+              matches.matchedTraining.length === 0 &&
+              matches.matchedRepos.length === 0 ? (
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   Core academic & engineering competency applied across coursework, lab prototypes,
                   and multidisciplinary team delivery at Ain Shams University & UEL.
@@ -186,6 +190,26 @@ export function SkillsMatrix({ lens, forcedSkill, onSelectProject }: SkillsMatri
                         {tr.badge} · Huawei & NTI
                       </p>
                     </div>
+                  ))}
+
+                  {matches.matchedRepos.map((repo) => (
+                    <a
+                      key={repo.name}
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] transition-colors group"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono-tech text-xs font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] truncate">
+                          {repo.label}
+                        </span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0" />
+                      </div>
+                      <p className="font-mono-tech text-[10px] text-[var(--text-muted)] mt-0.5 truncate">
+                        Public GitHub Repo · {repo.name}
+                      </p>
+                    </a>
                   ))}
                 </div>
               )}

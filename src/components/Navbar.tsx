@@ -11,10 +11,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
+  { label: 'Architecture', href: '#about' },
   { label: 'Systems', href: '#projects' },
-  { label: 'Training & Education', href: '#experience' },
-  { label: 'Stack', href: '#skills' },
-  { label: 'Beyond Code', href: '#beyond' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -27,7 +27,7 @@ export function Navbar({ theme, onToggleTheme, onOpenTerminal, onOpenResume }: N
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
 
-      const sections = ['projects', 'experience', 'skills', 'beyond', 'contact'];
+      const sections = ['about', 'projects', 'experience', 'skills', 'contact'];
       let current = '#hero';
       for (const id of sections) {
         const el = document.getElementById(id);

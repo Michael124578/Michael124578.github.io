@@ -183,8 +183,6 @@ export function App() {
             lens={lens}
             onChangeLens={setLens}
             onMeshNodeClick={handleMeshNodeClick}
-            onOpenTerminal={() => setTerminalOpen(true)}
-            onOpenResume={() => setResumeOpen(true)}
           />
           <TechMarquee />
           <WhatIDoStrip onSelectProject={setSelectedProject} />

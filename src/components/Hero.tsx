@@ -5,13 +5,8 @@ import {
   Check,
   Copy,
   Download,
-  FileText,
   Link2,
   MapPin,
-  Terminal,
-  Trophy,
-  Cpu,
-  Users,
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { HERO_METRICS, PROFILE } from '../data/portfolioData';
@@ -24,29 +19,12 @@ interface HeroProps {
   lens: RecruiterLens;
   onChangeLens: (lens: RecruiterLens) => void;
   onMeshNodeClick: (label: string) => void;
-  onOpenTerminal: () => void;
-  onOpenResume: () => void;
 }
 
-const LENS_OPTIONS: { id: RecruiterLens; label: string; summary: string }[] = [
-  {
-    id: 'ai-data',
-    label: 'AI & Data Analyst',
-    summary:
-      'Spotlight: Huawei & NTI HCIA-AI & HCIA-Big Data residencies (Spark, Hadoop, PyTorch, SQL), Distributed LLM clusters, YOLO Computer Vision, and Q-Learning RL.',
-  },
-  {
-    id: 'fullstack',
-    label: 'Full-Stack Web',
-    summary:
-      'Spotlight: WAII Plus e-learning platform reaching 1.7M+ students in React & Node.js, plus modular OOP Java & SQL software architecture.',
-  },
-  {
-    id: 'robotics',
-    label: 'Robotics & Embedded',
-    summary:
-      'Spotlight: #6 globally ranked ERC 2026 Mars-analog rover (ROS2, Docker, Jetson AGX Xavier) and deterministic Dual-ECU TM4C123 FreeRTOS security firmware.',
-  },
+const LENS_OPTIONS: { id: RecruiterLens; label: string }[] = [
+  { id: 'ai-data', label: 'AI & Data Analyst' },
+  { id: 'fullstack', label: 'Full-Stack Web' },
+  { id: 'robotics', label: 'Robotics & Embedded' },
 ];
 
 const MESH_NODE_HINTS: Record<string, string> = {
@@ -58,7 +36,7 @@ const MESH_NODE_HINTS: Record<string, string> = {
   'PYTORCH AI': 'Click -> Cross-Reference PyTorch in Skills Matrix',
 };
 
-export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTerminal, onOpenResume }: HeroProps) {
+export function Hero({ theme, lens, onChangeLens, onMeshNodeClick }: HeroProps) {
   const [roleIndex, setRoleIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedLensLink, setCopiedLensLink] = useState(false);
@@ -210,127 +188,87 @@ export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTermina
               transition={{ duration: 0.5, delay: 0.16 }}
               className="text-[15px] sm:text-base leading-relaxed text-[var(--text-secondary)] max-w-2xl"
             >
-              {PROFILE.bio}
+              Senior Computer Engineering student (Ain Shams x UEL) with Huawei &amp; NTI HCIA-AI
+              and HCIA-Big Data residencies. I engineer ML pipelines, distributed LLM/vision
+              systems, #6 globally ranked ERC 2026 rover autonomy, and web platforms reaching 1.7M+
+              students.
             </motion.p>
 
-            {/* Dynamic Recruiter Lens Toggle */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.2 }}
-              className="rounded-2xl border border-[var(--accent-border)] bg-[var(--bg-card)]/90 p-3.5 space-y-2.5 max-w-2xl"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--accent)]">
-                  Recruiter Lens
-                </span>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {LENS_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => onChangeLens(opt.id)}
-                      className={`px-2.5 py-1 rounded-lg font-mono-tech text-[11px] transition-all cursor-pointer ${
-                        lens === opt.id
-                          ? 'bg-[var(--accent)] text-white shadow-sm'
-                          : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={handleCopyLensUrl}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] font-mono-tech text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-                    title="Copy direct shareable URL for this Recruiter Lens"
-                  >
-                    {copiedLensLink ? (
-                      <>
-                        <Check className="w-3 h-3 text-[var(--emerald)]" />
-                        <span className="text-[var(--emerald)]">Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Link2 className="w-3 h-3" />
-                        <span>Share</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </div>
-              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                {LENS_OPTIONS.find((o) => o.id === lens)?.summary}
-              </p>
-            </motion.div>
-
-            {/* Primary Actions */}
+            {/* Primary Actions (Clean 2-CTA Hierarchy) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24 }}
+              transition={{ duration: 0.5, delay: 0.22 }}
               className="flex flex-wrap items-center gap-3 pt-1"
             >
               <a
                 href="#projects"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm text-white bg-[var(--accent)] hover:brightness-110 transition-all shadow-lg shadow-[var(--accent)]/20"
               >
-                Explore 7 Engineered Systems
+                Selected Systems
                 <ArrowDownRight className="w-4 h-4" />
               </a>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-mono-tech text-xs border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--border-strong)] text-[var(--text-primary)] transition-colors cursor-pointer"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[var(--emerald)]" />
-                    <span className="text-[var(--emerald)]">Copied Email!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                    <span>{PROFILE.email}</span>
-                  </>
-                )}
-              </button>
 
               <a
                 href="/Michael-Nagi-Kamal-CV.pdf"
                 download="Michael-Nagi-Kamal-CV.pdf"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-mono-tech text-xs border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:brightness-110 text-[var(--accent)] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm border border-[var(--border-strong)] bg-[var(--bg-card)] hover:border-[var(--accent-border)] text-[var(--text-primary)] transition-colors"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-4 h-4 text-[var(--accent)]" />
                 <span>Download CV</span>
               </a>
+            </motion.div>
 
+            {/* Compact 1-Line Recruiter Lens Bar */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.26 }}
+              className="inline-flex flex-wrap items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/75"
+            >
+              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--text-muted)] mr-1">
+                Lens:
+              </span>
+              {LENS_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => onChangeLens(opt.id)}
+                  className={`px-2.5 py-1 rounded-lg font-mono-tech text-[11px] transition-all cursor-pointer ${
+                    lens === opt.id
+                      ? 'bg-[var(--accent)] text-white shadow-sm'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
               <button
                 type="button"
-                onClick={onOpenResume}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-mono-tech text-xs border border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--border-strong)] text-[var(--text-primary)] transition-colors cursor-pointer"
+                onClick={handleCopyLensUrl}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] font-mono-tech text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer ml-1"
+                title="Copy direct shareable URL for this Recruiter Lens"
               >
-                <FileText className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                <span>Preview CV</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenTerminal}
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-mono-tech text-xs border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:border-[var(--accent-border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-              >
-                <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" />
-                <span>CLI Mode</span>
+                {copiedLensLink ? (
+                  <>
+                    <Check className="w-3 h-3 text-[var(--emerald)]" />
+                    <span className="text-[var(--emerald)]">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="w-3 h-3" />
+                    <span>Share</span>
+                  </>
+                )}
               </button>
             </motion.div>
 
-            {/* Social / Quick Proof Links */}
+            {/* Social & Direct Email Links */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.32 }}
-              className="flex flex-wrap items-center gap-5 pt-2 text-xs font-mono-tech text-[var(--text-muted)]"
+              className="flex flex-wrap items-center gap-5 pt-1 text-xs font-mono-tech text-[var(--text-muted)]"
             >
               <a
                 href={PROFILE.github}
@@ -350,6 +288,23 @@ export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTermina
                 <LinkedinIcon className="w-4 h-4" />
                 in/{PROFILE.linkedinHandle}
               </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[var(--emerald)]" />
+                    <span className="text-[var(--emerald)]">Copied Email!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>{PROFILE.email}</span>
+                  </>
+                )}
+              </button>
             </motion.div>
           </div>
 
@@ -377,58 +332,36 @@ export function Hero({ theme, lens, onChangeLens, onMeshNodeClick, onOpenTermina
                 onNodeHover={setHoveredMeshNode}
               />
 
-              {/* Hover Action Tooltip for Clickable 3D Mesh Nodes */}
-              <AnimatePresence>
-                {hoveredMeshNode && MESH_NODE_HINTS[hoveredMeshNode] && (
-                  <motion.div
-                    key={hoveredMeshNode}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 4 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute bottom-[74px] left-4 right-4 z-20 pointer-events-none flex justify-center"
-                  >
-                    <span className="px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[var(--accent-border)] font-mono-tech text-[10px] text-white shadow-lg truncate max-w-full">
+              {/* Clean Bottom Action Tooltip / Subtle Prompt (No Duplicate Stat Pills) */}
+              <div className="absolute bottom-4 left-4 right-4 z-20 pointer-events-none flex justify-center">
+                <AnimatePresence mode="wait">
+                  {hoveredMeshNode && MESH_NODE_HINTS[hoveredMeshNode] ? (
+                    <motion.span
+                      key={hoveredMeshNode}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }}
+                      transition={{ duration: 0.15 }}
+                      className="px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[var(--accent-border)] font-mono-tech text-[10px] text-white shadow-lg truncate max-w-full"
+                    >
                       <span className="text-[var(--accent)] font-semibold mr-1.5">
                         [{hoveredMeshNode}]
                       </span>
                       {MESH_NODE_HINTS[hoveredMeshNode]}
-                    </span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Floating Proof Pills inside HUD */}
-              <div className="absolute bottom-4 left-4 right-4 grid grid-cols-3 gap-2 z-10 pointer-events-none">
-                <div className="rounded-xl p-2.5 bg-[var(--bg-glass)] backdrop-blur-md border border-[var(--border-subtle)]">
-                  <div className="flex items-center gap-1.5 text-[var(--accent)] mb-0.5">
-                    <Trophy className="w-3 h-3" />
-                    <span className="font-mono-tech text-[10px] font-semibold">#6 ERC</span>
-                  </div>
-                  <p className="text-[10px] text-[var(--text-muted)] leading-tight">
-                    Poland Finals
-                  </p>
-                </div>
-
-                <div className="rounded-xl p-2.5 bg-[var(--bg-glass)] backdrop-blur-md border border-[var(--border-subtle)]">
-                  <div className="flex items-center gap-1.5 text-[var(--cyan)] mb-0.5">
-                    <Users className="w-3 h-3" />
-                    <span className="font-mono-tech text-[10px] font-semibold">1.7M+</span>
-                  </div>
-                  <p className="text-[10px] text-[var(--text-muted)] leading-tight">
-                    WAII Students
-                  </p>
-                </div>
-
-                <div className="rounded-xl p-2.5 bg-[var(--bg-glass)] backdrop-blur-md border border-[var(--border-subtle)]">
-                  <div className="flex items-center gap-1.5 text-[var(--emerald)] mb-0.5">
-                    <Cpu className="w-3 h-3" />
-                    <span className="font-mono-tech text-[10px] font-semibold">AI &amp; DATA</span>
-                  </div>
-                  <p className="text-[10px] text-[var(--text-muted)] leading-tight">
-                    ML · Spark · SQL
-                  </p>
-                </div>
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="mesh-idle"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                      className="px-3 py-1 rounded-full bg-[var(--bg-glass)] backdrop-blur-md border border-[var(--border-subtle)] font-mono-tech text-[10px] text-[var(--text-muted)]"
+                    >
+                      Hover &amp; click any glowing node to inspect proof
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </motion.div>
